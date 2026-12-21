@@ -4,6 +4,7 @@ import android.content.Context;
 import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
+import android.os.Process;
 import android.util.Log;
 
 import com.github.olga_yakovleva.rhvoice.SynthesisParameters;
@@ -11,14 +12,33 @@ import com.github.olga_yakovleva.rhvoice.TTSClient;
 import com.github.olga_yakovleva.rhvoice.TTSEngine;
 
 /**
- * Speaks through the embedded engine directly (used by the main screen
- * and the voice sample). A fresh engine per utterance keeps dictionary
- * and setting changes effective immediately.
+ * Speaks through the embedded engine directly (used by the voice
+ * sample). The engine is cached warm between samples; dictionary
+ * changes call invalidate() so they take effect on the next sample.
+ * Settings are read fresh per utterance, so they apply immediately.
  */
 public final class Speaker {
     private static final String TAG = "HSVoicesSpeaker";
     private static volatile boolean speaking = false;
     private static Thread thread;
+    private static TTSEngine cachedEngine;
+
+    /** Drop the warm engine (e.g. after dictionary import/delete). */
+    public static synchronized void invalidate() {
+        if (cachedEngine != null) {
+            cachedEngine.shutdown();
+            cachedEngine = null;
+        }
+    }
+
+    private static synchronized TTSEngine engine(Context ctx) throws Exception {
+        if (cachedEngine == null) {
+            EmbeddedData.ensureExtracted(ctx);
+            cachedEngine = new TTSEngine("", EmbeddedData.configDir(ctx).getAbsolutePath(),
+                    EmbeddedData.resourcePaths(ctx), "", HsLogger.INSTANCE);
+        }
+        return cachedEngine;
+    }
 
     private Speaker() {}
 
@@ -40,12 +60,11 @@ public final class Speaker {
     }
 
     private static void runSpeak(Context ctx, String text) {
+        Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
         TTSEngine engine = null;
         final AudioTrack[] trackHolder = new AudioTrack[1];
         try {
-            EmbeddedData.ensureExtracted(ctx);
-            engine = new TTSEngine("", EmbeddedData.configDir(ctx).getAbsolutePath(),
-                    EmbeddedData.resourcePaths(ctx), "", HsLogger.INSTANCE);
+            engine = engine(ctx);
             SynthesisParameters params = new SynthesisParameters();
             params.setVoiceProfile(Prefs.voice(ctx));
             params.setRate(Prefs.rate(ctx) / 100.0);
@@ -66,7 +85,7 @@ public final class Speaker {
                                     .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                                     .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                                     .build())
-                            .setBufferSizeInBytes(Math.max(min, sampleRate))
+                            .setBufferSizeInBytes(Math.max(min, sampleRate / 4)) // ~125 ms, sooner first sound
                             .build();
                     trackHolder[0].play();
                     return true;
@@ -96,7 +115,7 @@ public final class Speaker {
                 try { trackHolder[0].stop(); } catch (Exception ignored) {}
                 trackHolder[0].release();
             }
-            if (engine != null) engine.shutdown();
+            // Engine stays warm in cachedEngine for the next sample.
         }
     }
 }
