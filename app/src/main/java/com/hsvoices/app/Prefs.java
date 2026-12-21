@@ -9,8 +9,15 @@ public final class Prefs {
 
     private Prefs() {}
 
+    private static volatile SharedPreferences cached;
+
     public static SharedPreferences get(Context ctx) {
-        return ctx.getSharedPreferences(NAME, Context.MODE_PRIVATE);
+        SharedPreferences p = cached;
+        if (p == null) {
+            p = ctx.getApplicationContext().getSharedPreferences(NAME, Context.MODE_PRIVATE);
+            cached = p;
+        }
+        return p;
     }
 
     public static boolean welcomeSeen(Context ctx) {
