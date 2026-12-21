@@ -27,6 +27,9 @@ import java.util.List;
 public final class EmbeddedData {
     private static final String TAG = "HSVoicesData";
     private static final String MARKER = ".extracted-v1";
+    private static volatile boolean extracted = false;
+    private static volatile List<VoiceEntry> voicesCache;
+    private static volatile List<String> resourcePathsCache;
 
     private EmbeddedData() {}
 
@@ -44,6 +47,7 @@ public final class EmbeddedData {
 
     /** Extract assets if needed. Safe to call repeatedly; cheap after first. */
     public static synchronized void ensureExtracted(Context ctx) {
+        if (extracted) return; // fast path: no file stats per utterance
         File root = dataDir(ctx);
         File marker = new File(root, MARKER);
         try {
@@ -63,6 +67,7 @@ public final class EmbeddedData {
                     copy(in, out);
                 }
             }
+            extracted = true;
         } catch (IOException e) {
             Log.e(TAG, "Failed to extract embedded data", e);
         }
@@ -70,12 +75,15 @@ public final class EmbeddedData {
 
     /** Resource paths handed to TTSEngine: language dir + each voice dir. */
     public static List<String> resourcePaths(Context ctx) {
+        List<String> cached = resourcePathsCache;
+        if (cached != null) return cached;
         ensureExtracted(ctx);
         List<String> paths = new ArrayList<>();
         File lang = new File(new File(dataDir(ctx), "languages"), HsConfig.LANGUAGE_DIR);
         if (lang.isDirectory()) paths.add(lang.getAbsolutePath());
         for (VoiceEntry v : voices(ctx)) paths.add(v.dir.getAbsolutePath());
-        return paths;
+        resourcePathsCache = Collections.unmodifiableList(paths);
+        return resourcePathsCache;
     }
 
     public static final class VoiceEntry {
@@ -92,6 +100,8 @@ public final class EmbeddedData {
 
     /** Voices found in the embedded voices folder (future-proof list). */
     public static List<VoiceEntry> voices(Context ctx) {
+        List<VoiceEntry> cached = voicesCache;
+        if (cached != null) return cached;
         ensureExtracted(ctx);
         List<VoiceEntry> result = new ArrayList<>();
         File voicesDir = new File(dataDir(ctx), "voices");
@@ -105,7 +115,8 @@ public final class EmbeddedData {
             }
         }
         Collections.sort(result, (a, b) -> a.name.compareToIgnoreCase(b.name));
-        return result;
+        voicesCache = Collections.unmodifiableList(result);
+        return voicesCache;
     }
 
     private static String readVoiceName(File info) {
