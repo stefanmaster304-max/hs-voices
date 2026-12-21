@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.media.AudioFormat;
 import android.os.Build;
+import android.os.Process;
 import android.speech.tts.SynthesisCallback;
 import android.speech.tts.SynthesisRequest;
 import android.speech.tts.TextToSpeech;
@@ -38,6 +39,9 @@ public class HsVoiceService extends TextToSpeechService {
 
     private TTSEngine engine;
     private volatile boolean speaking = false;
+    /** Serializes warm-up synthesis with real utterances (native engine). */
+    private final Object synthLock = new Object();
+    private byte[] audioBytes = new byte[0];
     private BroadcastReceiver reinitReceiver;
 
     @Override
@@ -46,7 +50,10 @@ public class HsVoiceService extends TextToSpeechService {
         reinitReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                shutdownEngine();
+                synchronized (synthLock) {
+                    shutdownEngine();
+                }
+                preWarm();
             }
         };
         IntentFilter filter = new IntentFilter(ACTION_REINIT);
@@ -55,6 +62,35 @@ public class HsVoiceService extends TextToSpeechService {
         } else {
             registerReceiver(reinitReceiver, filter);
         }
+        preWarm();
+    }
+
+    /**
+     * Create the engine and run one discarded micro-synthesis as soon as
+     * the system binds the service, so the first real utterance does not
+     * pay extraction + engine init + language/voice model loading.
+     */
+    private void preWarm() {
+        Thread t = new Thread(() -> {
+            Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
+            synchronized (synthLock) {
+                TTSEngine eng = engine();
+                if (eng == null) return;
+                try {
+                    SynthesisParameters params = new SynthesisParameters();
+                    params.setVoiceProfile(Prefs.voice(this));
+                    eng.speak("a", params, new TTSClient() {
+                        @Override public boolean setSampleRate(int sampleRate) { return true; }
+                        @Override public boolean playSpeech(short[] samples) { return true; }
+                        @Override public boolean rangeStart(int start, int end) { return true; }
+                    });
+                } catch (Exception e) {
+                    Log.w(TAG, "Pre-warm synthesis failed", e);
+                }
+            }
+        }, "hs-prewarm");
+        t.setDaemon(true);
+        t.start();
     }
 
     @Override
@@ -111,11 +147,11 @@ public class HsVoiceService extends TextToSpeechService {
         Set<String> features = new HashSet<>();
         for (EmbeddedData.VoiceEntry v : EmbeddedData.voices(this)) {
             voices.add(new Voice(v.name, new Locale("por", "BRA"),
-                    Voice.QUALITY_NORMAL, Voice.LATENCY_NORMAL, false, features));
+                    Voice.QUALITY_NORMAL, Voice.LATENCY_LOW, false, features));
         }
         if (voices.isEmpty()) {
             voices.add(new Voice(HsConfig.DEFAULT_VOICE, new Locale("por", "BRA"),
-                    Voice.QUALITY_NORMAL, Voice.LATENCY_NORMAL, false, features));
+                    Voice.QUALITY_NORMAL, Voice.LATENCY_LOW, false, features));
         }
         return voices;
     }
@@ -140,6 +176,13 @@ public class HsVoiceService extends TextToSpeechService {
 
     @Override
     protected void onSynthesizeText(SynthesisRequest request, SynthesisCallback callback) {
+        Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
+        synchronized (synthLock) {
+            synthesizeLocked(request, callback);
+        }
+    }
+
+    private void synthesizeLocked(SynthesisRequest request, SynthesisCallback callback) {
         TTSEngine eng = engine();
         if (eng == null) {
             callback.error();
@@ -166,15 +209,18 @@ public class HsVoiceService extends TextToSpeechService {
                 @Override
                 public boolean playSpeech(short[] samples) {
                     if (!speaking) return false;
-                    ByteBuffer buffer = ByteBuffer.allocate(samples.length * 2);
+                    if (audioBytes.length < samples.length * 2) {
+                        audioBytes = new byte[samples.length * 2];
+                    }
+                    ByteBuffer buffer = ByteBuffer.wrap(audioBytes);
                     buffer.order(ByteOrder.LITTLE_ENDIAN);
                     buffer.asShortBuffer().put(samples);
-                    byte[] bytes = buffer.array();
+                    byte[] bytes = audioBytes;
                     int size = callback.getMaxBufferSize();
                     int offset = 0;
-                    while (offset < bytes.length) {
+                    while (offset < samples.length * 2) {
                         if (!speaking) return false;
-                        int count = Math.min(size, bytes.length - offset);
+                        int count = Math.min(size, samples.length * 2 - offset);
                         if (callback.audioAvailable(bytes, offset, count)
                                 != TextToSpeech.SUCCESS) return false;
                         offset += count;
