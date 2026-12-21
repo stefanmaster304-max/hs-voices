@@ -18,6 +18,7 @@ import org.json.JSONObject;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -26,10 +27,15 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * Self-update from GitHub Releases of HsConfig.GITHUB_REPO ("dono/repo").
- * Latest release tag (e.g. v0.2.0) is compared with the installed
+ * The newest release tag (e.g. v0.2.0) is compared with the installed
  * versionName; the first .apk asset is downloaded with a progress popup
  * and handed to the system installer (unknown-sources permission is
  * requested when Android requires it).
+ *
+ * NOTE: uses the releases LIST endpoint, not /releases/latest — the
+ * latter excludes pre-releases and returns 404 when only pre-releases
+ * exist (as with the v1.0.0 test release), which looked like a network
+ * error to the user.
  */
 public final class UpdateManager {
     private UpdateManager() {}
@@ -42,11 +48,18 @@ public final class UpdateManager {
         }
         Toast.makeText(activity, "Verificando atualizações...", Toast.LENGTH_SHORT).show();
         new Thread(() -> {
+            String current = currentVersion(activity);
             try {
-                JSONObject release = fetchLatestRelease();
+                JSONObject release = fetchNewestRelease();
+                if (release == null) {
+                    activity.runOnUiThread(() -> Toast.makeText(activity,
+                            "Nenhuma versão publicada ainda. Você está na versão " +
+                                    current + ".",
+                            Toast.LENGTH_LONG).show());
+                    return;
+                }
                 String tag = release.optString("tag_name", "");
                 String latest = tag.startsWith("v") ? tag.substring(1) : tag;
-                String current = currentVersion(activity);
                 String apkUrl = findApkUrl(release);
                 activity.runOnUiThread(() -> {
                     if (apkUrl == null || !isNewer(latest, current)) {
@@ -64,28 +77,70 @@ public final class UpdateManager {
                                 .show();
                     }
                 });
-            } catch (Exception e) {
+            } catch (HttpStatusException e) {
+                activity.runOnUiThread(() -> Toast.makeText(activity,
+                        "O servidor de atualizações respondeu com erro (" +
+                                e.status + "). Tente de novo mais tarde.",
+                        Toast.LENGTH_LONG).show());
+            } catch (IOException e) {
                 activity.runOnUiThread(() -> Toast.makeText(activity,
                         "Não foi possível verificar atualizações. " +
                                 "Confira sua conexão com a internet.",
+                        Toast.LENGTH_LONG).show());
+            } catch (Exception e) {
+                activity.runOnUiThread(() -> Toast.makeText(activity,
+                        "Não foi possível verificar atualizações. " +
+                                "Tente de novo mais tarde.",
                         Toast.LENGTH_LONG).show());
             }
         }, "hs-update-check").start();
     }
 
-    private static JSONObject fetchLatestRelease() throws Exception {
+    private static final class HttpStatusException extends Exception {
+        final int status;
+        HttpStatusException(int status) { this.status = status; }
+    }
+
+    /**
+     * Newest published release (pre-releases included, drafts skipped),
+     * chosen by highest version tag among those carrying an .apk asset;
+     * null when the repository has no usable release yet.
+     */
+    private static JSONObject fetchNewestRelease() throws Exception {
         URL url = new URL("https://api.github.com/repos/" + HsConfig.GITHUB_REPO
-                + "/releases/latest");
+                + "/releases?per_page=10");
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         conn.setRequestProperty("Accept", "application/vnd.github+json");
+        // GitHub API rejects requests without a User-Agent (403).
+        conn.setRequestProperty("User-Agent", "HS-Voices-Android");
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(15000);
-        try (BufferedReader r = new BufferedReader(new InputStreamReader(
-                conn.getInputStream(), StandardCharsets.UTF_8))) {
+        try {
+            int status = conn.getResponseCode();
+            if (status != HttpURLConnection.HTTP_OK) {
+                throw new HttpStatusException(status);
+            }
             StringBuilder sb = new StringBuilder();
-            String line;
-            while ((line = r.readLine()) != null) sb.append(line);
-            return new JSONObject(sb.toString());
+            try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                    conn.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = r.readLine()) != null) sb.append(line);
+            }
+            JSONArray releases = new JSONArray(sb.toString());
+            JSONObject best = null;
+            String bestVersion = null;
+            for (int i = 0; i < releases.length(); i++) {
+                JSONObject release = releases.getJSONObject(i);
+                if (release.optBoolean("draft", false)) continue;
+                if (findApkUrl(release) == null) continue;
+                String tag = release.optString("tag_name", "");
+                String version = tag.startsWith("v") ? tag.substring(1) : tag;
+                if (best == null || isNewer(version, bestVersion)) {
+                    best = release;
+                    bestVersion = version;
+                }
+            }
+            return best;
         } finally {
             conn.disconnect();
         }
@@ -147,6 +202,7 @@ public final class UpdateManager {
                 File dest = new File(activity.getCacheDir(), "hs-voices-update.apk");
                 HttpURLConnection conn =
                         (HttpURLConnection) new URL(apkUrl).openConnection();
+                conn.setRequestProperty("User-Agent", "HS-Voices-Android");
                 conn.setConnectTimeout(15000);
                 conn.setReadTimeout(30000);
                 long total = conn.getContentLengthLong();
