@@ -1,0 +1,65 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.hsvoices.app'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    ndkVersion '25.1.8937393'
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    defaultConfig {
+        applicationId 'com.hsvoices.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 10000
+        versionName '1.0.0'
+        ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
+        externalNativeBuild {
+            ndkBuild {
+                arguments 'V=1'
+                cppFlags = ['-fexceptions', '-frtti', '-std=c++11']
+            }
+        }
+    }
+
+    // Release signing via environment/secrets (see README). Without them the
+    // release APK is signed with the debug key so a first test APK installs.
+    def ksPath = System.getenv('HS_KEYSTORE_PATH')
+    if (ksPath) {
+        signingConfigs {
+            release {
+                storeFile file(ksPath)
+                storePassword System.getenv('HS_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('HS_KEY_ALIAS')
+                keyPassword System.getenv('HS_KEY_PASSWORD')
+            }
+        }
+    }
+
+    externalNativeBuild {
+        ndkBuild { path 'src/main/jni/Android.mk' }
+    }
+
+    buildTypes {
+        release {
+            if (ksPath) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.core:core:1.13.1'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.3'
+}

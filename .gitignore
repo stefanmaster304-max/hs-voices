@@ -1,0 +1,4 @@
+external/
+app/build/
+.gradle/
+local.properties

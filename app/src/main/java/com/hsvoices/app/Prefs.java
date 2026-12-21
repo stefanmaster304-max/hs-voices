@@ -1,0 +1,66 @@
+package com.hsvoices.app;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+/** User settings, independent from the screen reader's own settings. */
+public final class Prefs {
+    private static final String NAME = "hs_voices";
+
+    private Prefs() {}
+
+    public static SharedPreferences get(Context ctx) {
+        return ctx.getSharedPreferences(NAME, Context.MODE_PRIVATE);
+    }
+
+    public static boolean welcomeSeen(Context ctx) {
+        return get(ctx).getBoolean("welcome_seen", false);
+    }
+
+    public static void setWelcomeSeen(Context ctx, boolean v) {
+        get(ctx).edit().putBoolean("welcome_seen", v).apply();
+    }
+
+    public static String voice(Context ctx) {
+        return get(ctx).getString("voice", HsConfig.DEFAULT_VOICE);
+    }
+
+    public static void setVoice(Context ctx, String v) {
+        get(ctx).edit().putString("voice", v).apply();
+    }
+
+    /** 0..100, default 100. */
+    public static int volume(Context ctx) {
+        return get(ctx).getInt("volume", 100);
+    }
+
+    public static void setVolume(Context ctx, int v) {
+        get(ctx).edit().putInt("volume", v).apply();
+    }
+
+    /** Percent, 50..200, default 100. */
+    public static int rate(Context ctx) {
+        return get(ctx).getInt("rate", 100);
+    }
+
+    public static void setRate(Context ctx, int v) {
+        get(ctx).edit().putInt("rate", v).apply();
+    }
+
+    /** Percent, 50..200, default 100. */
+    public static int pitch(Context ctx) {
+        return get(ctx).getInt("pitch", 100);
+    }
+
+    public static void setPitch(Context ctx, int v) {
+        get(ctx).edit().putInt("pitch", v).apply();
+    }
+
+    public static boolean readEmojis(Context ctx) {
+        return get(ctx).getBoolean("read_emojis", true);
+    }
+
+    public static void setReadEmojis(Context ctx, boolean v) {
+        get(ctx).edit().putBoolean("read_emojis", v).apply();
+    }
+}

@@ -1,0 +1,148 @@
+package com.hsvoices.app;
+
+import android.content.Context;
+import android.content.res.AssetManager;
+import android.util.Log;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Language and voice data embedded in assets, extracted to filesDir on
+ * first launch. Layout after extraction:
+ *   filesDir/data/languages/Brazilian-Portuguese/...
+ *   filesDir/data/voices/luana/voice.info, voice.params, 24000/...
+ *   filesDir/config/dicts/Brazilian-Portuguese/*.txt   (user dictionaries, .hs format)
+ * Future voices: add assets/voices/<id>/ and they appear in the voice list.
+ */
+public final class EmbeddedData {
+    private static final String TAG = "HSVoicesData";
+    private static final String MARKER = ".extracted-v1";
+
+    private EmbeddedData() {}
+
+    public static File dataDir(Context ctx) {
+        return new File(ctx.getFilesDir(), "data");
+    }
+
+    public static File configDir(Context ctx) {
+        return new File(ctx.getFilesDir(), "config");
+    }
+
+    public static File dictsDir(Context ctx) {
+        return new File(new File(configDir(ctx), "dicts"), HsConfig.LANGUAGE_DIR);
+    }
+
+    /** Extract assets if needed. Safe to call repeatedly; cheap after first. */
+    public static synchronized void ensureExtracted(Context ctx) {
+        File root = dataDir(ctx);
+        File marker = new File(root, MARKER);
+        try {
+            if (!marker.exists()) {
+                extractTree(ctx.getAssets(), "languages", new File(root, "languages"));
+                extractTree(ctx.getAssets(), "voices", new File(root, "voices"));
+                if (!root.exists()) root.mkdirs();
+                new FileOutputStream(marker).close();
+            }
+            // Default dictionary: install once, never overwrite user edits.
+            File dicts = dictsDir(ctx);
+            if (!dicts.exists()) dicts.mkdirs();
+            File def = new File(dicts, "hs-padrao.txt");
+            if (!def.exists()) {
+                try (InputStream in = ctx.getAssets().open("dicts/hs-padrao.hs");
+                     OutputStream out = new FileOutputStream(def)) {
+                    copy(in, out);
+                }
+            }
+        } catch (IOException e) {
+            Log.e(TAG, "Failed to extract embedded data", e);
+        }
+    }
+
+    /** Resource paths handed to TTSEngine: language dir + each voice dir. */
+    public static List<String> resourcePaths(Context ctx) {
+        ensureExtracted(ctx);
+        List<String> paths = new ArrayList<>();
+        File lang = new File(new File(dataDir(ctx), "languages"), HsConfig.LANGUAGE_DIR);
+        if (lang.isDirectory()) paths.add(lang.getAbsolutePath());
+        for (VoiceEntry v : voices(ctx)) paths.add(v.dir.getAbsolutePath());
+        return paths;
+    }
+
+    public static final class VoiceEntry {
+        public final String id;    // folder name, e.g. "luana"
+        public final String name;  // display/engine name from voice.info
+        public final File dir;
+
+        VoiceEntry(String id, String name, File dir) {
+            this.id = id;
+            this.name = name;
+            this.dir = dir;
+        }
+    }
+
+    /** Voices found in the embedded voices folder (future-proof list). */
+    public static List<VoiceEntry> voices(Context ctx) {
+        ensureExtracted(ctx);
+        List<VoiceEntry> result = new ArrayList<>();
+        File voicesDir = new File(dataDir(ctx), "voices");
+        File[] children = voicesDir.listFiles();
+        if (children != null) {
+            for (File child : children) {
+                if (!child.isDirectory()) continue;
+                String name = readVoiceName(new File(child, "voice.info"));
+                if (name == null) name = child.getName();
+                result.add(new VoiceEntry(child.getName(), name, child));
+            }
+        }
+        Collections.sort(result, (a, b) -> a.name.compareToIgnoreCase(b.name));
+        return result;
+    }
+
+    private static String readVoiceName(File info) {
+        if (!info.isFile()) return null;
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                new java.io.FileInputStream(info), StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = r.readLine()) != null) {
+                if (line.startsWith("name=")) return line.substring(5).trim();
+            }
+        } catch (IOException ignored) {
+        }
+        return null;
+    }
+
+    private static void extractTree(AssetManager assets, String assetPath, File dest)
+            throws IOException {
+        String[] children = assets.list(assetPath);
+        if (children == null || children.length == 0) {
+            // Leaf file.
+            File parent = dest.getParentFile();
+            if (parent != null && !parent.exists()) parent.mkdirs();
+            try (InputStream in = assets.open(assetPath);
+                 OutputStream out = new FileOutputStream(dest)) {
+                copy(in, out);
+            }
+            return;
+        }
+        if (!dest.exists()) dest.mkdirs();
+        for (String child : children) {
+            extractTree(assets, assetPath + "/" + child, new File(dest, child));
+        }
+    }
+
+    private static void copy(InputStream in, OutputStream out) throws IOException {
+        byte[] buf = new byte[16384];
+        int n;
+        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+    }
+}
