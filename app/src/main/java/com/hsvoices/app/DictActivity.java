@@ -66,7 +66,9 @@ public class DictActivity extends Activity {
         new Thread(() -> {
             try {
                 int entries = DictManager.importDict(this, uri, name);
-                sendBroadcast(new Intent(HsVoiceService.ACTION_REINIT)
+                Speaker.invalidate();
+                Speaker.invalidate();
+                    sendBroadcast(new Intent(HsVoiceService.ACTION_REINIT)
                         .setPackage(getPackageName()));
                 runOnUiThread(() -> {
                     Toast.makeText(this, "Dicionário importado com " + entries +
