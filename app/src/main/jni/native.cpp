@@ -282,6 +282,7 @@ namespace
     void operator()();
 
     bool play_speech(const short*,std::size_t);
+    unsigned int get_audio_buffer_size() const { return 25; } // ms; default 100 delays first audio
     bool set_sample_rate(int);
     event_mask get_supported_events() const;
     bool word_starts(std::size_t position,std::size_t length);
