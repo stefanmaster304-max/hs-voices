@@ -31,7 +31,22 @@ public final class TextPrep {
                 out.appendCodePoint(cp);
             }
         }
-        return out.toString().replaceAll(" +", " ").trim();
+        // Collapse runs of spaces without compiling a regex per utterance.
+        StringBuilder clean = new StringBuilder(out.length());
+        boolean lastSpace = true; // also trims leading spaces
+        for (int j = 0; j < out.length(); j++) {
+            char c = out.charAt(j);
+            if (c == ' ') {
+                if (!lastSpace) clean.append(c);
+                lastSpace = true;
+            } else {
+                clean.append(c);
+                lastSpace = false;
+            }
+        }
+        int len = clean.length();
+        if (len > 0 && clean.charAt(len - 1) == ' ') clean.setLength(len - 1);
+        return clean.toString();
     }
 
     private static boolean isEmoji(int cp) {
