@@ -26,7 +26,81 @@ import java.util.List;
  * service must be reinitialised (we broadcast HsVoiceService.ACTION_REINIT).
  */
 public final class DictManager {
+    /** The user's own dictionary, created and edited in the app. */
+    public static final String USER_DICT_FILE = "meu-dicionario.txt";
+
     private DictManager() {}
+
+    public static File userDict(Context ctx) {
+        EmbeddedData.ensureExtracted(ctx);
+        return new File(EmbeddedData.dictsDir(ctx), USER_DICT_FILE);
+    }
+
+    /** Entries of the user's dictionary: word -> how it should be read. */
+    public static java.util.LinkedHashMap<String, String> entries(Context ctx) {
+        java.util.LinkedHashMap<String, String> map = new java.util.LinkedHashMap<>();
+        File f = userDict(ctx);
+        if (!f.exists()) return map;
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                new java.io.FileInputStream(f), StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = r.readLine()) != null) {
+                String t = line.trim();
+                int eq = t.indexOf('=');
+                if (eq > 0 && eq < t.length() - 1) {
+                    map.put(t.substring(0, eq).trim(), t.substring(eq + 1).trim());
+                }
+            }
+        } catch (IOException ignored) {
+        }
+        return map;
+    }
+
+    private static void writeEntries(Context ctx,
+            java.util.LinkedHashMap<String, String> map) throws IOException {
+        File f = userDict(ctx);
+        if (map.isEmpty()) {
+            //noinspection ResultOfMethodCallIgnored
+            f.delete();
+            return;
+        }
+        try (OutputStreamWriter w = new OutputStreamWriter(
+                new FileOutputStream(f), StandardCharsets.UTF_8)) {
+            for (java.util.Map.Entry<String, String> e : map.entrySet()) {
+                w.write(e.getKey() + "=" + e.getValue() + "\n");
+            }
+        }
+    }
+
+    /** Add or replace one entry in the user's dictionary. */
+    public static void putEntry(Context ctx, String word, String pron) throws IOException {
+        java.util.LinkedHashMap<String, String> map = entries(ctx);
+        // Replace case-insensitively so duplicates never pile up.
+        String existing = null;
+        for (String k : map.keySet()) if (k.equalsIgnoreCase(word)) existing = k;
+        if (existing != null && !existing.equals(word)) map.remove(existing);
+        map.put(word, pron);
+        writeEntries(ctx, map);
+    }
+
+    public static void removeEntry(Context ctx, String word) throws IOException {
+        java.util.LinkedHashMap<String, String> map = entries(ctx);
+        map.remove(word);
+        writeEntries(ctx, map);
+    }
+
+    /** Export the user's dictionary as a ready .hs file. Returns count. */
+    public static int exportDict(Context ctx, Uri uri) throws IOException {
+        java.util.LinkedHashMap<String, String> map = entries(ctx);
+        try (java.io.OutputStream out = ctx.getContentResolver().openOutputStream(uri);
+             OutputStreamWriter w = new OutputStreamWriter(out, StandardCharsets.UTF_8)) {
+            w.write("; Dicionário HS Voices\n");
+            for (java.util.Map.Entry<String, String> e : map.entrySet()) {
+                w.write(e.getKey() + "=" + e.getValue() + "\n");
+            }
+        }
+        return map.size();
+    }
 
     public static List<File> list(Context ctx) {
         EmbeddedData.ensureExtracted(ctx);

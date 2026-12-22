@@ -64,7 +64,7 @@ public class SettingsActivity extends Activity {
         });
         content.addView(pauses);
 
-        content.addView(Ui.button(this, "Dicionários de voz",
+        content.addView(Ui.button(this, "Meu dicionário",
                 v -> startActivity(new Intent(this, DictActivity.class))));
         content.addView(Ui.button(this, "Verificar atualizações",
                 v -> UpdateManager.check(this)));

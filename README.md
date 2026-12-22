@@ -40,12 +40,13 @@ Arquivos `.txt`/`.cfg` não são aceitos. Internamente o `.hs` importado
 é gravado como `.txt` em `config/dicts/Brazilian-Portuguese/` (extensão
 que o motor procura no formato userdict do RHVoice) e o motor o carrega
 sozinho; na tela ele aparece com o nome `.hs`.
-Já vem um dicionário padrão (`assets/dicts/hs-padrao.hs`, 274 entradas)
-cobrindo aplicativos e serviços comuns (WhatsApp, Facebook, Instagram,
-Telegram, YouTube, Google, Android, iPhone, Muse, Meta, Spotify,
-Netflix, TikTok etc.), termos de tecnologia (e-mail, site, link,
-download, upload, online, Wi-Fi, Bluetooth, smartphone, notebook,
-mouse etc.) e palavras frequentes do inglês.
+Não há dicionário padrão forçado (removido na 1.0.12: entradas como
+`no=nou` distorciam palavras comuns). Cada usuário cria o seu em
+Configurações → Meu dicionário (adicionar, editar, remover e buscar
+entradas), importa e exporta arquivos `.hs` prontos. Símbolos comuns
+(×, +, %, @, #, etc.) são lidos por extenso (ex.: "1×" vira "1 vezes")
+e a leitura de cada símbolo pode ser mudada com uma entrada no
+dicionário do usuário.
 
 ## Compilar
 

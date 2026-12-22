@@ -26,7 +26,7 @@ import java.util.List;
  */
 public final class EmbeddedData {
     private static final String TAG = "HSVoicesData";
-    private static final String MARKER = ".extracted-v10";
+    private static final String MARKER = ".extracted-v11";
     private static volatile boolean extracted = false;
     private static volatile List<VoiceEntry> voicesCache;
     private static volatile List<String> resourcePathsCache;
@@ -64,56 +64,37 @@ public final class EmbeddedData {
                 if (!root.exists()) root.mkdirs();
                 new FileOutputStream(marker).close();
             }
-            // Default dictionary: install once; on update append only entries
-            // whose word is missing, never overwrite user edits or user dicts.
+            // No shipped default dictionary (removed in 1.0.12 at
+            // Jardel's decision: entries like no=nou distorted common
+            // words). One-time migration: drop exact shipped lines from
+            // the old hs-padrao.txt, preserve any different line the
+            // user wrote by moving it to the user dictionary, and never
+            // touch dictionaries the user imported.
             File dicts = dictsDir(ctx);
             if (!dicts.exists()) dicts.mkdirs();
-            File def = new File(dicts, "hs-padrao.txt");
-            if (!def.exists()) {
-                try (InputStream in = ctx.getAssets().open("dicts/hs-padrao.hs");
-                     OutputStream out = new FileOutputStream(def)) {
-                    copy(in, out);
-                }
-            } else if (markerFresh) {
-                // Update default entries to shipped values (fixes wrong
-                // pronunciations, e.g. Muse), append new ones, and keep
-                // any extra lines the user added to the default dictionary.
-                java.util.Map<String, String> shipped = new java.util.LinkedHashMap<>();
-                try (BufferedReader r = new BufferedReader(new InputStreamReader(
-                        ctx.getAssets().open("dicts/hs-padrao.hs"), StandardCharsets.UTF_8))) {
-                    String line;
-                    while ((line = r.readLine()) != null) {
-                        int eq = line.indexOf('=');
-                        if (eq > 0) shipped.put(line.substring(0, eq).trim().toLowerCase(), line);
-                    }
-                }
-                StringBuilder merged = new StringBuilder();
-                java.util.Set<String> seen = new java.util.HashSet<>();
-                try (BufferedReader r = new BufferedReader(new InputStreamReader(
-                        new java.io.FileInputStream(def), StandardCharsets.UTF_8))) {
-                    String line;
-                    while ((line = r.readLine()) != null) {
-                        int eq = line.indexOf('=');
-                        String key = eq > 0 ? line.substring(0, eq).trim().toLowerCase() : null;
-                        // Entries removed from the shipped dictionary in
-                        // 1.0.8: drop the old shipped line on the device too
-                        // (king=quínge sounded wrong; Larissa left the app),
-                        // but keep a different line the user wrote.
-                        if (("king".equals(key) && line.trim().equalsIgnoreCase("king=quínge"))
-                                || ("larissa".equals(key) && line.trim().equalsIgnoreCase("Larissa=larissa"))) {
-                            continue;
-                        } else if (key != null && shipped.containsKey(key)) {
-                            if (seen.add(key)) merged.append(shipped.get(key)).append('\n');
-                        } else {
-                            merged.append(line).append('\n');
+            if (markerFresh) {
+                File def = new File(dicts, "hs-padrao.txt");
+                if (def.exists()) {
+                    StringBuilder kept = new StringBuilder();
+                    try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                            new java.io.FileInputStream(def), StandardCharsets.UTF_8))) {
+                        String line;
+                        while ((line = r.readLine()) != null) {
+                            String t = line.trim();
+                            if (t.isEmpty() || t.startsWith(";") || t.startsWith("#")) continue;
+                            if (!DefaultDictMigration.SHIPPED_LINES.contains(t.toLowerCase())) {
+                                kept.append(t).append('\n');
+                            }
                         }
                     }
-                }
-                for (java.util.Map.Entry<String, String> e : shipped.entrySet()) {
-                    if (!seen.contains(e.getKey())) merged.append(e.getValue()).append('\n');
-                }
-                try (OutputStream out = new FileOutputStream(def)) {
-                    out.write(merged.toString().getBytes(StandardCharsets.UTF_8));
+                    if (kept.length() > 0) {
+                        File user = new File(dicts, DictManager.USER_DICT_FILE);
+                        try (OutputStream out = new FileOutputStream(user, true)) {
+                            out.write(kept.toString().getBytes(StandardCharsets.UTF_8));
+                        }
+                    }
+                    //noinspection ResultOfMethodCallIgnored
+                    def.delete();
                 }
             }
             extracted = true;

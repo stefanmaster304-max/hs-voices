@@ -2,21 +2,87 @@ package com.hsvoices.app;
 
 import android.content.Context;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Text preprocessing before synthesis.
  * Emoji semantics (Jardel's alignment): ON = every emoji found in the
  * text is read (the pt-BR language data has emoji.fst, so the engine
  * speaks emoji names; text passes through untouched). OFF = all emojis
- * are ignored (stripped here, before the engine sees them). Applied in
- * both paths: Speaker (in-app sample) and HsVoiceService (system TTS).
+ * are ignored (stripped here, before the engine sees them).
+ * Symbols: common symbols are expanded to their spoken form so labels
+ * like the WhatsApp audio-speed "1×" are read in full ("1 vezes")
+ * instead of just the number. There is no forced default dictionary;
+ * any symbol reading can be overridden by an entry in the user's own
+ * dictionary (e.g. "×=vezes" or "%=por cento").
+ * Applied in both paths: Speaker (sample) and HsVoiceService (system).
  */
 public final class TextPrep {
     private TextPrep() {}
 
+    private static final Map<Character, String> SYMBOLS = new HashMap<>();
+    static {
+        SYMBOLS.put('×', "vezes");
+        SYMBOLS.put('✕', "vezes");
+        SYMBOLS.put('+', "mais");
+        SYMBOLS.put('%', "por cento");
+        SYMBOLS.put('@', "arroba");
+        SYMBOLS.put('#', "hashtag");
+        SYMBOLS.put('=', "igual");
+        SYMBOLS.put('<', "menor que");
+        SYMBOLS.put('>', "maior que");
+        SYMBOLS.put('*', "asterisco");
+        SYMBOLS.put('&', "e");
+        SYMBOLS.put('$', "dólar");
+        SYMBOLS.put('€', "euro");
+        SYMBOLS.put('£', "libra");
+        SYMBOLS.put('°', "graus");
+        SYMBOLS.put('§', "parágrafo");
+        SYMBOLS.put('©', "direitos autorais");
+        SYMBOLS.put('®', "marca registrada");
+        SYMBOLS.put('•', "ponto");
+        SYMBOLS.put('→', "seta para a direita");
+        SYMBOLS.put('←', "seta para a esquerda");
+        SYMBOLS.put('↑', "seta para cima");
+        SYMBOLS.put('↓', "seta para baixo");
+        SYMBOLS.put('✓', "confirmado");
+        SYMBOLS.put('✔', "confirmado");
+        SYMBOLS.put('★', "estrela");
+        SYMBOLS.put('♥', "coração");
+        SYMBOLS.put('♪', "nota musical");
+        SYMBOLS.put('~', "til");
+        SYMBOLS.put('^', "circunflexo");
+        SYMBOLS.put('|', "barra vertical");
+        SYMBOLS.put('\\', "barra invertida");
+    }
+
     public static String prepare(Context ctx, String text) {
         if (text == null) return "";
-        if (Prefs.readEmojis(ctx)) return text;
-        return stripEmojis(text);
+        String out = expandSymbols(ctx, text);
+        if (Prefs.readEmojis(ctx)) return out;
+        return stripEmojis(out);
+    }
+
+    static String expandSymbols(Context ctx, String text) {
+        boolean any = false;
+        for (int i = 0; i < text.length(); i++) {
+            if (SYMBOLS.containsKey(text.charAt(i))) { any = true; break; }
+        }
+        if (!any) return text;
+        Map<String, String> user = DictManager.entries(ctx);
+        StringBuilder out = new StringBuilder(text.length() + 16);
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            String spoken = SYMBOLS.get(c);
+            if (spoken == null) {
+                out.append(c);
+            } else {
+                String override = user.get(String.valueOf(c));
+                out.append(' ').append(override != null ? override : spoken).append(' ');
+            }
+        }
+        return out.toString().replaceAll(" {2,}", " ").trim();
     }
 
     static String stripEmojis(String text) {
@@ -31,9 +97,8 @@ public final class TextPrep {
                 out.appendCodePoint(cp);
             }
         }
-        // Collapse runs of spaces without compiling a regex per utterance.
         StringBuilder clean = new StringBuilder(out.length());
-        boolean lastSpace = true; // also trims leading spaces
+        boolean lastSpace = true;
         for (int j = 0; j < out.length(); j++) {
             char c = out.charAt(j);
             if (c == ' ') {
@@ -50,14 +115,14 @@ public final class TextPrep {
     }
 
     private static boolean isEmoji(int cp) {
-        return (cp >= 0x1F000 && cp <= 0x1FAFF)   // pictographs, emoticons, flags, skin tones
-                || (cp >= 0x2600 && cp <= 0x27BF) // misc symbols & dingbats
-                || cp == 0xFE0F                    // variation selector
-                || cp == 0x200D                    // zero-width joiner
-                || cp == 0x20E3                    // combining keycap
-                || cp == 0x203C || cp == 0x2049    // double exclamation / question
-                || cp == 0x2122 || cp == 0x2139    // trade mark / information
-                || (cp >= 0x2194 && cp <= 0x21AA)  // arrows
+        return (cp >= 0x1F000 && cp <= 0x1FAFF)
+                || (cp >= 0x2600 && cp <= 0x27BF)
+                || cp == 0xFE0F
+                || cp == 0x200D
+                || cp == 0x20E3
+                || cp == 0x203C || cp == 0x2049
+                || cp == 0x2122 || cp == 0x2139
+                || (cp >= 0x2194 && cp <= 0x21AA)
                 || cp == 0x231A || cp == 0x231B || cp == 0x2328 || cp == 0x2388
                 || cp == 0x23CF || (cp >= 0x23E9 && cp <= 0x23F3)
                 || (cp >= 0x23F8 && cp <= 0x23FA) || cp == 0x24C2
