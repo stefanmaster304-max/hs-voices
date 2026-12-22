@@ -39,7 +39,8 @@ public final class Prefs {
     }
 
     public static void setVoice(Context ctx, String v) {
-        get(ctx).edit().putString("voice", v).apply();
+        // commit: the system TTS service must see the new voice at once.
+        get(ctx).edit().putString("voice", v).commit();
     }
 
     /** Percent, 0..200 (above 100 is boost), default 100. */
@@ -87,6 +88,6 @@ public final class Prefs {
     }
 
     public static double pauseFactor(Context ctx) {
-        return shortPauses(ctx) ? 0.6 : 1.0;
+        return shortPauses(ctx) ? 0.45 : 1.0;
     }
 }

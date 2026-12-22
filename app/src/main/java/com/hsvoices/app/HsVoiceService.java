@@ -188,8 +188,13 @@ public class HsVoiceService extends TextToSpeechService {
             callback.error();
             return;
         }
-        String voice = request.getVoiceName();
-        if (TextUtils.isEmpty(voice)) voice = Prefs.voice(this);
+        // The app Settings choice is the source of truth: the system
+        // may keep sending the voice name cached when it bound the
+        // engine, which made Luna<->Leticia switches lag until a
+        // restart. Always synthesize with the currently selected
+        // voice so a switch takes effect on the very next utterance
+        // (Jardel, 2026-12-22).
+        String voice = Prefs.voice(this);
         SynthesisParameters params = new SynthesisParameters();
         params.setVoiceProfile(voice);
         params.setRate((request.getSpeechRate() / 100.0) * (Prefs.rate(this) / 100.0));

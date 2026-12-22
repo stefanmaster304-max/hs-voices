@@ -96,6 +96,14 @@ public class SettingsActivity extends Activity {
                 .setTitle("Selecione a voz padrão")
                 .setSingleChoiceItems(names, checked, (dialog, which) -> {
                     Prefs.setVoice(this, names[which]);
+                    // Instant switch (Jardel, 2026-12-22): drop the
+                    // warm sample engine, force the system service to
+                    // reload + pre-warm with the new voice, and speak
+                    // the confirmation in the newly selected voice.
+                    Speaker.invalidate();
+                    sendBroadcast(new Intent(HsVoiceService.ACTION_REINIT)
+                            .setPackage(getPackageName()));
+                    Speaker.speak(this, "Voz selecionada: " + names[which]);
                     voiceButton.setText(voiceLabel());
                     voiceButton.setContentDescription(voiceLabel());
                     voiceButton.announceForAccessibility(
