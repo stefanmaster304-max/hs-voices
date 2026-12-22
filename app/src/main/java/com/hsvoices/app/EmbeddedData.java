@@ -26,7 +26,7 @@ import java.util.List;
  */
 public final class EmbeddedData {
     private static final String TAG = "HSVoicesData";
-    private static final String MARKER = ".extracted-v4";
+    private static final String MARKER = ".extracted-v5";
     private static volatile boolean extracted = false;
     private static volatile List<VoiceEntry> voicesCache;
     private static volatile List<String> resourcePathsCache;
@@ -71,30 +71,38 @@ public final class EmbeddedData {
                     copy(in, out);
                 }
             } else if (markerFresh) {
-                java.util.Set<String> have = new java.util.HashSet<>();
-                try (BufferedReader r = new BufferedReader(new InputStreamReader(
-                        new java.io.FileInputStream(def), StandardCharsets.UTF_8))) {
-                    String line;
-                    while ((line = r.readLine()) != null) {
-                        int eq = line.indexOf('=');
-                        if (eq > 0) have.add(line.substring(0, eq).trim().toLowerCase());
-                    }
-                }
-                StringBuilder add = new StringBuilder();
+                // Update default entries to shipped values (fixes wrong
+                // pronunciations, e.g. Muse), append new ones, and keep
+                // any extra lines the user added to the default dictionary.
+                java.util.Map<String, String> shipped = new java.util.LinkedHashMap<>();
                 try (BufferedReader r = new BufferedReader(new InputStreamReader(
                         ctx.getAssets().open("dicts/hs-padrao.hs"), StandardCharsets.UTF_8))) {
                     String line;
                     while ((line = r.readLine()) != null) {
                         int eq = line.indexOf('=');
-                        if (eq > 0 && !have.contains(line.substring(0, eq).trim().toLowerCase())) {
-                            add.append(line).append('\n');
+                        if (eq > 0) shipped.put(line.substring(0, eq).trim().toLowerCase(), line);
+                    }
+                }
+                StringBuilder merged = new StringBuilder();
+                java.util.Set<String> seen = new java.util.HashSet<>();
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                        new java.io.FileInputStream(def), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = r.readLine()) != null) {
+                        int eq = line.indexOf('=');
+                        String key = eq > 0 ? line.substring(0, eq).trim().toLowerCase() : null;
+                        if (key != null && shipped.containsKey(key)) {
+                            if (seen.add(key)) merged.append(shipped.get(key)).append('\n');
+                        } else {
+                            merged.append(line).append('\n');
                         }
                     }
                 }
-                if (add.length() > 0) {
-                    try (OutputStream out = new FileOutputStream(def, true)) {
-                        out.write(("\n" + add).getBytes(StandardCharsets.UTF_8));
-                    }
+                for (java.util.Map.Entry<String, String> e : shipped.entrySet()) {
+                    if (!seen.contains(e.getKey())) merged.append(e.getValue()).append('\n');
+                }
+                try (OutputStream out = new FileOutputStream(def)) {
+                    out.write(merged.toString().getBytes(StandardCharsets.UTF_8));
                 }
             }
             extracted = true;
