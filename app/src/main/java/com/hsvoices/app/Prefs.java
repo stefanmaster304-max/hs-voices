@@ -29,7 +29,13 @@ public final class Prefs {
     }
 
     public static String voice(Context ctx) {
-        return get(ctx).getString("voice", HsConfig.DEFAULT_VOICE);
+        String v = get(ctx).getString("voice", HsConfig.DEFAULT_VOICE);
+        // Voice renamed Luana -> Luna (2026-12-21): migrate saved choice.
+        if ("Luana".equalsIgnoreCase(v)) {
+            v = HsConfig.DEFAULT_VOICE;
+            setVoice(ctx, v);
+        }
+        return v;
     }
 
     public static void setVoice(Context ctx, String v) {

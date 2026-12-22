@@ -2,13 +2,13 @@
 
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Primeira voz:
-**Luana** (português brasileiro), treinada a partir do LuaNovaDataset
+**Luna** (português brasileiro), treinada a partir do LuaNovaDataset
 (MIT, voz sintética, nenhuma pessoa real clonada). Receita aprovada:
 GV desligado, beta 0,4, gain 0,5, key 233.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e a voz
-Luana embutidos em `app/src/main/assets/`, sem download de pacotes de
+Luna embutidos em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -19,7 +19,7 @@ vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 - Interface principal com apenas duas opções: botão Configurações e
   botão "Ir às configurações de texto para fala do sistema". Todo o
   resto mora nas Configurações.
-- Serviço de voz do sistema (TalkBack e outros aplicativos usam a Luana).
+- Serviço de voz do sistema (TalkBack e outros aplicativos usam a Luna).
 - Configurações: voz padrão (lista preparada para futuras vozes em
   `assets/voices/<id>/`), volume, velocidade e tonalidade independentes
   do leitor de tela, reproduzir amostra de voz, leitura de emojis
@@ -80,7 +80,7 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   Ver `LICENSE.md` e `licenses/`.
 - Dados do idioma português brasileiro: do projeto RHVoice (família GPL).
   A voz Letícia não faz parte deste aplicativo.
-- Voz Luana: treinada do LuaNovaDataset (MIT); distribuição livre com
+- Voz Luna: treinada do LuaNovaDataset (MIT); distribuição livre com
   atribuição.
 - Boost (headers em `external/libs/boost/include`): Boost Software
   License 1.0.
@@ -94,5 +94,5 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
    configurado.
 3. Criar a keystore definitiva e os secrets acima.
 4. Publicar o repositório (código aberto, exigência da licença).
-5. Quando o modelo intermediário/completo da Luana for aprovado,
-   trocar `app/src/main/assets/voices/luana/24000/` e subir a versão.
+5. Quando o modelo intermediário/completo da Luna for aprovado,
+   trocar `app/src/main/assets/voices/luna/24000/` e subir a versão.

@@ -74,7 +74,7 @@ Xbox=équisibóquis
 Nintendo=nintendo
 Pablo=pablo
 Jardel=jardel
-Luana=luana
+Luna=luna
 ; --- Aplicativos e serviços ---
 Messenger=méssendjer
 WhatsApp Business=uátisape bísines
