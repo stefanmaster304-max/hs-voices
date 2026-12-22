@@ -36,13 +36,13 @@ public final class Prefs {
         get(ctx).edit().putString("voice", v).apply();
     }
 
-    /** 0..100, default 100. */
+    /** Percent, 0..200 (above 100 is boost), default 100. */
     public static int volume(Context ctx) {
-        return get(ctx).getInt("volume", 100);
+        return Math.max(0, Math.min(200, get(ctx).getInt("volume", 100)));
     }
 
     public static void setVolume(Context ctx, int v) {
-        get(ctx).edit().putInt("volume", v).apply();
+        get(ctx).edit().putInt("volume", Math.max(0, Math.min(200, v))).apply();
     }
 
     /** Percent, 50..200, default 100. */
