@@ -20,13 +20,13 @@ import java.util.List;
  * Language and voice data embedded in assets, extracted to filesDir on
  * first launch. Layout after extraction:
  *   filesDir/data/languages/Brazilian-Portuguese/...
- *   filesDir/data/voices/larissa/voice.info, voice.params, 24000/...
+ *   filesDir/data/voices/luna/voice.info, voice.params, 24000/...
  *   filesDir/config/dicts/Brazilian-Portuguese/*.txt   (user dictionaries, .hs format)
  * Future voices: add assets/voices/<id>/ and they appear in the voice list.
  */
 public final class EmbeddedData {
     private static final String TAG = "HSVoicesData";
-    private static final String MARKER = ".extracted-v6";
+    private static final String MARKER = ".extracted-v7";
     private static volatile boolean extracted = false;
     private static volatile List<VoiceEntry> voicesCache;
     private static volatile List<String> resourcePathsCache;
@@ -53,9 +53,10 @@ public final class EmbeddedData {
         boolean markerFresh = !marker.exists();
         try {
             if (markerFresh) {
-                // Luna replaced by Larissa (2026-12-22): drop old extractions
-                // so no ghost Luna/Luana voice stays listed on the device.
+                // Larissa replaced by Luna again (2026-12-22): drop old
+                // extractions so no ghost Larissa/Luana voice stays listed.
                 deleteTree(new File(new File(root, "voices"), "luana"));
+                deleteTree(new File(new File(root, "voices"), "larissa"));
                 deleteTree(new File(new File(root, "voices"), "luna"));
                 extractTree(ctx.getAssets(), "languages", new File(root, "languages"));
                 extractTree(ctx.getAssets(), "voices", new File(root, "voices"));
@@ -93,7 +94,14 @@ public final class EmbeddedData {
                     while ((line = r.readLine()) != null) {
                         int eq = line.indexOf('=');
                         String key = eq > 0 ? line.substring(0, eq).trim().toLowerCase() : null;
-                        if (key != null && shipped.containsKey(key)) {
+                        // Entries removed from the shipped dictionary in
+                        // 1.0.8: drop the old shipped line on the device too
+                        // (king=quínge sounded wrong; Larissa left the app),
+                        // but keep a different line the user wrote.
+                        if (("king".equals(key) && line.trim().equalsIgnoreCase("king=quínge"))
+                                || ("larissa".equals(key) && line.trim().equalsIgnoreCase("Larissa=larissa"))) {
+                            continue;
+                        } else if (key != null && shipped.containsKey(key)) {
                             if (seen.add(key)) merged.append(shipped.get(key)).append('\n');
                         } else {
                             merged.append(line).append('\n');
@@ -127,7 +135,7 @@ public final class EmbeddedData {
     }
 
     public static final class VoiceEntry {
-        public final String id;    // folder name, e.g. "larissa"
+        public final String id;    // folder name, e.g. "luna"
         public final String name;  // display/engine name from voice.info
         public final File dir;
 

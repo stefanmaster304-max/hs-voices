@@ -74,7 +74,6 @@ Xbox=équisibóquis
 Nintendo=nintendo
 Pablo=pablo
 Jardel=jardel
-Larissa=larissa
 Luna=luna
 ; --- Aplicativos e serviços ---
 Messenger=méssendjer
@@ -256,7 +255,6 @@ day=dei
 sun=sân
 moon=mun
 star=istar
-king=quínge
 queen=cuíne
 baby=bêibi
 girl=guérl

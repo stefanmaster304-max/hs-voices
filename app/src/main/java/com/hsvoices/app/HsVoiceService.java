@@ -29,7 +29,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * System TTS service: makes Larissa (and future embedded voices) available
+ * System TTS service: makes Luna (and future embedded voices) available
  * to TalkBack and every other app. Settings from Prefs (volume/rate/pitch
  * independent of the screen reader) multiply the request's own values.
  */

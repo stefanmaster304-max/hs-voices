@@ -1,16 +1,13 @@
 # HS Voices
 
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
-(Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Larissa** (português brasileiro), voz aberta derivada
-da Letícia-F123 por adaptação MAP forte em direção à voz Luna
-(treinada a partir do LuaNovaDataset, MIT, voz sintética, nenhuma
-pessoa real clonada), aprovada pelo ouvido de Jardel em 2026-12-22.
-A Larissa substituiu a Luna como voz do aplicativo; o modelo e os
-dados da Luna são mantidos fora do aplicativo.
+(Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Luna** (português brasileiro), treinada a partir do
+LuaNovaDataset (MIT, voz sintética, nenhuma pessoa real clonada),
+aprovada pelo ouvido de Jardel.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e a voz
-Larissa embutidos em `app/src/main/assets/`, sem download de pacotes de
+Luna embutidos em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -21,7 +18,7 @@ vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 - Interface principal com apenas duas opções: botão Configurações e
   botão "Ir às configurações de texto para fala do sistema". Todo o
   resto mora nas Configurações.
-- Serviço de voz do sistema (TalkBack e outros aplicativos usam a Larissa).
+- Serviço de voz do sistema (TalkBack e outros aplicativos usam a Luna).
 - Configurações: voz padrão (lista preparada para futuras vozes em
   `assets/voices/<id>/`), volume, velocidade e tonalidade independentes
   do leitor de tela, reproduzir amostra de voz, leitura de emojis
@@ -81,18 +78,8 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   avisos de licença mantidos e sem usar nome nem ícone do RHVoice.
   Ver `LICENSE.md` e `licenses/`.
 - Dados do idioma português brasileiro: do projeto RHVoice (família GPL).
-- Voz Larissa: obra derivada da **Letícia-F123** (© 2018–2020 Olga
-  Yakovleva, Fernando H. F. Botelho), adaptada em 2026-12-22 por
-  adaptação MAP forte (tau=25, com adaptação de duração) em direção
-  aos dados acústicos da voz Luna. Como a Letícia-F123 é distribuída
-  sob a licença **Creative Commons Attribution-ShareAlike 4.0
-  (CC BY-SA 4.0)** — https://creativecommons.org/licenses/by-sa/4.0/ —
-  a Larissa só pode ser distribuída sob a mesma licença, com
-  atribuição, indicação das modificações e compartilhamento igual;
-  ela não é uma voz própria fechada do HS Voices. Créditos completos
-  em `app/src/main/assets/voices/larissa/CREDITOS-LICENCA.md`.
-- Voz Luna (origem dos dados da adaptação): treinada do
-  LuaNovaDataset (MIT); não faz mais parte do aplicativo.
+- Voz Luna: treinada do LuaNovaDataset (licença MIT), voz sintética
+  em português brasileiro, nenhuma pessoa real clonada.
 - Boost (headers em `external/libs/boost/include`): Boost Software
   License 1.0.
 

@@ -17,7 +17,7 @@ public class WelcomeActivity extends Activity {
         content.addView(Ui.text(this, "Bem-vindo ao HS Voices", 26));
         content.addView(Ui.text(this,
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
-                "de vozes HTS. A voz principal é a Larissa, em português " +
+                "de vozes HTS. A voz principal é a Luna, em português " +
                 "brasileiro, leve e rápida para acompanhar você o dia inteiro, " +
                 "lendo mensagens, livros e tudo o que passar pela tela.\n\n" +
                 "Nas configurações você escolhe a voz padrão, ajusta volume, " +
@@ -26,13 +26,9 @@ public class WelcomeActivity extends Activity {
                 "verifica atualizações.\n\n" +
                 "Desenvolvedores: Jardel e Pablo. Cérebro principal: Ana.\n" +
                 "Motor de síntese: RHVoice (código aberto).\n\n" +
-                "Créditos da voz Larissa: voz aberta, derivada da " +
-                "Letícia-F123, de Olga Yakovleva e Fernando H. F. Botelho, " +
-                "adaptada em direção à voz Luna (treinada do " +
-                "LuaNovaDataset, licença MIT). A Larissa é distribuída " +
-                "sob a licença Creative Commons Atribuição-"
-                + "CompartilhaIgual 4.0 (CC BY-SA 4.0): " +
-                "https://creativecommons.org/licenses/by-sa/4.0/", 18));
+                "Créditos da voz Luna: treinada do LuaNovaDataset " +
+                "(licença MIT), voz sintética em português brasileiro, " +
+                "nenhuma pessoa real clonada.", 18));
 
         if (!HsConfig.TELEGRAM_USERNAME.isEmpty()) {
             content.addView(Ui.button(this, "Falar com o desenvolvedor no Telegram",
