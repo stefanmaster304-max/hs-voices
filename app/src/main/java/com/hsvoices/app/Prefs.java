@@ -88,6 +88,6 @@ public final class Prefs {
     }
 
     public static double pauseFactor(Context ctx) {
-        return shortPauses(ctx) ? 0.45 : 1.0;
+        return shortPauses(ctx) ? 0.40 : 1.0;
     }
 }
