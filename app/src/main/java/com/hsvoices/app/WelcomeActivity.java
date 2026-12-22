@@ -18,7 +18,9 @@ public class WelcomeActivity extends Activity {
         content.addView(Ui.text(this,
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
                 "de vozes HTS. A voz principal é a Luna, em português " +
-                "brasileiro, leve e rápida para acompanhar você o dia inteiro, " +
+                "brasileiro, e a Letícia também está incluída como voz " +
+                "adicional selecionável nas configurações, leve e rápida " +
+                "para acompanhar você o dia inteiro, " +
                 "lendo mensagens, livros e tudo o que passar pela tela.\n\n" +
                 "Nas configurações você escolhe a voz padrão, ajusta volume, " +
                 "velocidade e tonalidade, ouve uma amostra, liga ou desliga " +
@@ -28,7 +30,12 @@ public class WelcomeActivity extends Activity {
                 "Motor de síntese: RHVoice (código aberto).\n\n" +
                 "Créditos da voz Luna: treinada do LuaNovaDataset " +
                 "(licença MIT), voz sintética em português brasileiro, " +
-                "nenhuma pessoa real clonada.", 18));
+                "nenhuma pessoa real clonada.\n\n" +
+                "Créditos da voz Letícia: Letícia-F123, de Olga " +
+                "Yakovleva e Fernando H. F. Botelho, voz aberta " +
+                "distribuída sob a licença Creative Commons " +
+                "Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0): " +
+                "https://creativecommons.org/licenses/by-sa/4.0/", 18));
 
         if (!HsConfig.TELEGRAM_USERNAME.isEmpty()) {
             content.addView(Ui.button(this, "Falar com o desenvolvedor",
