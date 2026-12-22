@@ -27,7 +27,7 @@ public class SettingsActivity extends Activity {
         voiceButton = Ui.button(this, voiceLabel(), v -> chooseVoice());
         content.addView(voiceButton);
 
-        Ui.slider(this, content, "Volume da fala", 0, 100, Prefs.volume(this), "%",
+        Ui.slider(this, content, "Volume da fala", 0, 200, Prefs.volume(this), "%",
                 v -> Prefs.setVolume(this, v));
         Ui.slider(this, content, "Velocidade da voz", 50, 200, Prefs.rate(this), "%",
                 v -> Prefs.setRate(this, v));
