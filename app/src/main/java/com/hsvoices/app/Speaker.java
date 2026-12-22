@@ -69,7 +69,8 @@ public final class Speaker {
             params.setVoiceProfile(Prefs.voice(ctx));
             params.setRate(Prefs.rate(ctx) / 100.0);
             params.setPitch(Prefs.pitch(ctx) / 100.0);
-            params.setVolume(Prefs.volume(ctx) / 100.0);
+            params.setVolume(1.0);
+            final int volumePercent = Prefs.volume(ctx);
             engine.speak(text, params, new TTSClient() {
                 @Override
                 public boolean setSampleRate(int sampleRate) {
@@ -94,6 +95,7 @@ public final class Speaker {
                 @Override
                 public boolean playSpeech(short[] samples) {
                     if (!speaking || trackHolder[0] == null) return false;
+                    AudioGain.apply(samples, volumePercent);
                     trackHolder[0].write(samples, 0, samples.length);
                     return speaking;
                 }
