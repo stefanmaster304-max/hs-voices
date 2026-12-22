@@ -36,11 +36,25 @@ public final class DictManager {
         return new File(EmbeddedData.dictsDir(ctx), USER_DICT_FILE);
     }
 
+    // Cache: entries() is called while preparing utterances, so the
+    // file is only re-read when it actually changes on disk (battery).
+    private static java.util.LinkedHashMap<String, String> cachedEntries;
+    private static long cachedModified = -1;
+    private static long cachedLength = -1;
+
     /** Entries of the user's dictionary: word -> how it should be read. */
-    public static java.util.LinkedHashMap<String, String> entries(Context ctx) {
-        java.util.LinkedHashMap<String, String> map = new java.util.LinkedHashMap<>();
+    public static synchronized java.util.LinkedHashMap<String, String> entries(Context ctx) {
         File f = userDict(ctx);
-        if (!f.exists()) return map;
+        long modified = f.exists() ? f.lastModified() : -1;
+        long length = f.exists() ? f.length() : -1;
+        if (cachedEntries != null && modified == cachedModified && length == cachedLength) {
+            return new java.util.LinkedHashMap<>(cachedEntries);
+        }
+        java.util.LinkedHashMap<String, String> map = new java.util.LinkedHashMap<>();
+        if (!f.exists()) {
+            cachedEntries = map; cachedModified = modified; cachedLength = length;
+            return new java.util.LinkedHashMap<>(map);
+        }
         try (BufferedReader r = new BufferedReader(new InputStreamReader(
                 new java.io.FileInputStream(f), StandardCharsets.UTF_8))) {
             String line;
@@ -53,7 +67,8 @@ public final class DictManager {
             }
         } catch (IOException ignored) {
         }
-        return map;
+        cachedEntries = map; cachedModified = modified; cachedLength = length;
+        return new java.util.LinkedHashMap<>(map);
     }
 
     private static void writeEntries(Context ctx,
