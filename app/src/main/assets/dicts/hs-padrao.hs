@@ -276,3 +276,4 @@ pop=pópe
 funk=fânque
 rap=répe
 dj=dí djei
+bom=bõu

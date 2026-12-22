@@ -26,7 +26,7 @@ import java.util.List;
  */
 public final class EmbeddedData {
     private static final String TAG = "HSVoicesData";
-    private static final String MARKER = ".extracted-v2";
+    private static final String MARKER = ".extracted-v3";
     private static volatile boolean extracted = false;
     private static volatile List<VoiceEntry> voicesCache;
     private static volatile List<String> resourcePathsCache;
@@ -50,8 +50,9 @@ public final class EmbeddedData {
         if (extracted) return; // fast path: no file stats per utterance
         File root = dataDir(ctx);
         File marker = new File(root, MARKER);
+        boolean markerFresh = !marker.exists();
         try {
-            if (!marker.exists()) {
+            if (markerFresh) {
                 // Voice renamed luana -> luna (2026-12-21): drop old extraction.
                 deleteTree(new File(new File(root, "voices"), "luana"));
                 extractTree(ctx.getAssets(), "languages", new File(root, "languages"));
@@ -59,7 +60,8 @@ public final class EmbeddedData {
                 if (!root.exists()) root.mkdirs();
                 new FileOutputStream(marker).close();
             }
-            // Default dictionary: install once, never overwrite user edits.
+            // Default dictionary: install once; on update append only entries
+            // whose word is missing, never overwrite user edits or user dicts.
             File dicts = dictsDir(ctx);
             if (!dicts.exists()) dicts.mkdirs();
             File def = new File(dicts, "hs-padrao.txt");
@@ -67,6 +69,32 @@ public final class EmbeddedData {
                 try (InputStream in = ctx.getAssets().open("dicts/hs-padrao.hs");
                      OutputStream out = new FileOutputStream(def)) {
                     copy(in, out);
+                }
+            } else if (markerFresh) {
+                java.util.Set<String> have = new java.util.HashSet<>();
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                        new java.io.FileInputStream(def), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = r.readLine()) != null) {
+                        int eq = line.indexOf('=');
+                        if (eq > 0) have.add(line.substring(0, eq).trim().toLowerCase());
+                    }
+                }
+                StringBuilder add = new StringBuilder();
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                        ctx.getAssets().open("dicts/hs-padrao.hs"), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = r.readLine()) != null) {
+                        int eq = line.indexOf('=');
+                        if (eq > 0 && !have.contains(line.substring(0, eq).trim().toLowerCase())) {
+                            add.append(line).append('\n');
+                        }
+                    }
+                }
+                if (add.length() > 0) {
+                    try (OutputStream out = new FileOutputStream(def, true)) {
+                        out.write(("\n" + add).getBytes(StandardCharsets.UTF_8));
+                    }
                 }
             }
             extracted = true;
