@@ -286,7 +286,9 @@ if(output->is_stopped())
   }
 
   // Shorten only silence: scale pau segment durations by the pause
-  // factor (floor ~70 ms between phrases) and trim the initial/final
+  // factor (floor ~30 ms between phrases, low enough that the factor
+  // really takes effect across its whole range instead of saturating
+  // at the floor) and trim the initial/final
   // silence of the utterance to ~20 ms. Phoneme durations, intonation,
   // rate and timbre are untouched (Jardel, 2026-12-22).
   void str_hts_engine_impl::scale_pauses()
@@ -302,7 +304,7 @@ if(output->is_stopped())
     const auto sampling_rate=HTS_Engine_get_sampling_frequency(engine.get());
     const double frame_duration_ms=(fp*1000.0)/sampling_rate;
     const std::size_t floor_frames=
-      static_cast<std::size_t>(70.0/frame_duration_ms+0.5);
+      static_cast<std::size_t>(30.0/frame_duration_ms+0.5);
     const std::size_t edge_frames=
       static_cast<std::size_t>(20.0/frame_duration_ms+0.5);
     const std::size_t total_labels=
