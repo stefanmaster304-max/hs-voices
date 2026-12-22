@@ -82,6 +82,8 @@ namespace RHVoice
   {
     absolute_speech_params absolute;
     relative_speech_params relative;
+    // Scales only silence (pau) segment durations; 1 = normal pauses.
+    double pause_factor=1.0;
   };
 
   class verbosity_params

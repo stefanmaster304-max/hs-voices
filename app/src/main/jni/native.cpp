@@ -258,6 +258,7 @@ namespace
   jmethodID SynthesisParameters_getRate_method;
   jmethodID SynthesisParameters_getPitch_method;
   jmethodID SynthesisParameters_getVolume_method;
+  jmethodID SynthesisParameters_getPauseFactor_method;
   jclass LogLevel_enum;
   std::map<RHVoice_log_level,jfieldID> log_level_map;
 
@@ -358,6 +359,7 @@ namespace
     doc->speech_settings.relative.rate=check(env,env->CallDoubleMethod(params,SynthesisParameters_getRate_method));
     doc->speech_settings.relative.pitch=check(env,env->CallDoubleMethod(params,SynthesisParameters_getPitch_method));
     doc->speech_settings.relative.volume=check(env,env->CallDoubleMethod(params,SynthesisParameters_getVolume_method));
+    doc->speech_settings.pause_factor=check(env,env->CallDoubleMethod(params,SynthesisParameters_getPauseFactor_method));
     doc->set_owner(*this);
     doc->synthesize();
   }
@@ -472,6 +474,7 @@ JNIEXPORT void JNICALL Java_com_github_olga_1yakovleva_rhvoice_TTSEngine_onClass
     SynthesisParameters_getRate_method=get_method(env,SynthesisParameters_class,"getRate","()D");
     SynthesisParameters_getPitch_method=get_method(env,SynthesisParameters_class,"getPitch","()D");
     SynthesisParameters_getVolume_method=get_method(env,SynthesisParameters_class,"getVolume","()D");
+    SynthesisParameters_getPauseFactor_method=get_method(env,SynthesisParameters_class,"getPauseFactor","()D");
   data_field=get_field(env,TTSEngine_class,"data","J");
     LogLevel_enum=find_class(env,"com/github/olga_yakovleva/rhvoice/LogLevel");
     const char* sig="Lcom/github/olga_yakovleva/rhvoice/LogLevel;";

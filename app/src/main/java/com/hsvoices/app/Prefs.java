@@ -76,4 +76,17 @@ public final class Prefs {
     public static void setReadEmojis(Context ctx, boolean v) {
         get(ctx).edit().putBoolean("read_emojis", v).apply();
     }
+
+    /** Short pauses between phrases; default on (Jardel, 2026-12-22). */
+    public static boolean shortPauses(Context ctx) {
+        return get(ctx).getBoolean("short_pauses", true);
+    }
+
+    public static void setShortPauses(Context ctx, boolean v) {
+        get(ctx).edit().putBoolean("short_pauses", v).apply();
+    }
+
+    public static double pauseFactor(Context ctx) {
+        return shortPauses(ctx) ? 0.6 : 1.0;
+    }
 }

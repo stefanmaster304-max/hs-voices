@@ -197,6 +197,7 @@ public class HsVoiceService extends TextToSpeechService {
         // App volume (0..200%) is applied to the PCM with a soft
         // limiter (AudioGain); engine volume stays at 1.
         params.setVolume(1.0);
+        params.setPauseFactor(Prefs.pauseFactor(this));
         final int volumePercent = Prefs.volume(this);
         String text = TextPrep.prepare(this, request.getText());
         speaking = true;

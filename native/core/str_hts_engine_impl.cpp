@@ -16,6 +16,7 @@
 #include <sstream>
 #include <iostream>
 #include <cmath>
+#include <algorithm>
 #include <cstdlib>
 #include <iterator>
 #include "core/io.hpp"
@@ -145,6 +146,7 @@ namespace RHVoice
 if(output->is_stopped())
       return;
         apply_break_times();
+        scale_pauses();
  if(units_flag)
    copy_units();
     restore_params();
@@ -280,6 +282,74 @@ if(output->is_stopped())
             engine->sss.total_frame-=engine->sss.duration[state_offset+s];
             engine->sss.duration[state_offset+s]=0;
           }
+      }
+  }
+
+  // Shorten only silence: scale pau segment durations by the pause
+  // factor (floor ~90 ms between phrases) and trim the initial/final
+  // silence of the utterance to ~30 ms. Phoneme durations, intonation,
+  // rate and timbre are untouched (Jardel, 2026-12-22).
+  void str_hts_engine_impl::scale_pauses()
+  {
+    if(input->lbegin()==input->lend())
+      return;
+    const double factor=
+      input->lbegin()->get_segment().get_relation().get_utterance().get_pause_factor();
+    if(factor>=1.0)
+      return;
+    const auto ns=HTS_Engine_get_nstate(engine.get());
+    const auto fp=HTS_Engine_get_fperiod(engine.get());
+    const auto sampling_rate=HTS_Engine_get_sampling_frequency(engine.get());
+    const double frame_duration_ms=(fp*1000.0)/sampling_rate;
+    const std::size_t floor_frames=
+      static_cast<std::size_t>(90.0/frame_duration_ms+0.5);
+    const std::size_t edge_frames=
+      static_cast<std::size_t>(30.0/frame_duration_ms+0.5);
+    const std::size_t total_labels=
+      static_cast<std::size_t>(std::distance(input->lbegin(),input->lend()));
+
+    auto it=input->lbegin();
+    std::advance(it, engine->extra.view_pos_in_utt);
+    std::size_t i=0;
+    for(auto lab=engine->label.head;lab!=nullptr && it!=input->lend();lab=lab->next, ++it, ++i)
+      {
+        const auto& seg=it->get_segment();
+        if(!seg.has_feature("name") ||
+           seg.get("name").as<std::string>()!="pau")
+          continue;
+        const std::size_t state_offset=i*ns;
+        std::size_t total=0;
+        for(auto s=0;s<ns;++s)
+          total+=engine->sss.duration[state_offset+s];
+        if(total==0)
+          continue;
+        const std::size_t pos=engine->extra.view_pos_in_utt+i;
+        std::size_t target;
+        if(pos==0 || pos+1>=total_labels)
+          target=std::min(total,edge_frames);
+        else
+          target=std::min(total,std::max(floor_frames,
+            static_cast<std::size_t>(total*factor+0.5)));
+        if(target>=total)
+          continue;
+        // Redistribute proportionally across states, exact total.
+        std::size_t assigned=0;
+        for(auto s=0;s<ns;++s)
+          {
+            std::size_t d;
+            if(s+1==ns)
+              d=target-assigned;
+            else
+              {
+                d=static_cast<std::size_t>(
+                  engine->sss.duration[state_offset+s]*target/total+0.5);
+                if(assigned+d>target)
+                  d=target-assigned;
+              }
+            assigned+=d;
+            engine->sss.duration[state_offset+s]=d;
+          }
+        engine->sss.total_frame-=(total-target);
       }
   }
 

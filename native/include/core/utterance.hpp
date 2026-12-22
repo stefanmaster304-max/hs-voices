@@ -59,6 +59,7 @@ namespace RHVoice
     relative_pitch(1.0),
     absolute_volume(0),
     relative_volume(1.0),
+    pause_factor(1.0),
     utt_type("s"),
     flags(0),
     bilingual_enabled(true)
@@ -168,6 +169,17 @@ namespace RHVoice
         relative_volume=val;
     }
 
+    double get_pause_factor() const
+    {
+      return pause_factor;
+    }
+
+    void set_pause_factor(double val)
+    {
+      if(val>0)
+        pause_factor=val;
+    }
+
     void set_bilingual_enabled(bool v)
     {
       bilingual_enabled=v;
@@ -229,6 +241,7 @@ namespace RHVoice
     quality_t quality;
     relation_map relations;
     double absolute_rate,relative_rate,absolute_pitch,relative_pitch,absolute_volume,relative_volume;
+    double pause_factor;
     std::string utt_type;
     int flags;
     bool bilingual_enabled;

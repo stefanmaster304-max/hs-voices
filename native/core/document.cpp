@@ -297,6 +297,7 @@ namespace RHVoice
     u.set_relative_pitch(parent->speech_settings.relative.pitch*pitch);
     u.set_absolute_volume(parent->speech_settings.absolute.volume);
     u.set_relative_volume(parent->speech_settings.relative.volume*volume);
+    u.set_pause_factor(parent->speech_settings.pause_factor);
   }
 
   void sentence::execute_commands(utterance& u) const

@@ -70,6 +70,7 @@ public final class Speaker {
             params.setRate(Prefs.rate(ctx) / 100.0);
             params.setPitch(Prefs.pitch(ctx) / 100.0);
             params.setVolume(1.0);
+            params.setPauseFactor(Prefs.pauseFactor(ctx));
             final int volumePercent = Prefs.volume(ctx);
             engine.speak(text, params, new TTSClient() {
                 @Override

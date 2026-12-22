@@ -21,6 +21,7 @@ public final class SynthesisParameters {
     private double rate = 1;
     private double pitch = 1;
     private double volume = 1;
+    private double pauseFactor = 1;
 
     public void setVoiceProfile(String profile) {
         voiceProfile = profile;
@@ -60,5 +61,14 @@ public final class SynthesisParameters {
 
     public double getVolume() {
         return volume;
+    }
+
+    /** Scales only silence (pau) durations; 1 = normal pauses. */
+    public void setPauseFactor(double value) {
+        pauseFactor = value;
+    }
+
+    public double getPauseFactor() {
+        return pauseFactor;
     }
 }

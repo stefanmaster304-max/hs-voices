@@ -51,6 +51,19 @@ public class SettingsActivity extends Activity {
         });
         content.addView(emoji);
 
+        Switch pauses = new Switch(this);
+        pauses.setText("Pausas curtas");
+        pauses.setContentDescription("Pausas curtas entre as frases");
+        pauses.setTextSize(18);
+        pauses.setMinHeight(Ui.dp(this, 56));
+        pauses.setChecked(Prefs.shortPauses(this));
+        pauses.setOnCheckedChangeListener((button, checked) -> {
+            Prefs.setShortPauses(this, checked);
+            button.announceForAccessibility(
+                    "Pausas curtas " + (checked ? "ligadas" : "desligadas"));
+        });
+        content.addView(pauses);
+
         content.addView(Ui.button(this, "Dicionários de voz",
                 v -> startActivity(new Intent(this, DictActivity.class))));
         content.addView(Ui.button(this, "Verificar atualizações",
