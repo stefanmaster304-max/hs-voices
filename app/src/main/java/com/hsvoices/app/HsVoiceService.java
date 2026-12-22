@@ -194,7 +194,10 @@ public class HsVoiceService extends TextToSpeechService {
         params.setVoiceProfile(voice);
         params.setRate((request.getSpeechRate() / 100.0) * (Prefs.rate(this) / 100.0));
         params.setPitch((request.getPitch() / 100.0) * (Prefs.pitch(this) / 100.0));
-        params.setVolume(Prefs.volume(this) / 100.0);
+        // App volume (0..200%) is applied to the PCM with a soft
+        // limiter (AudioGain); engine volume stays at 1.
+        params.setVolume(1.0);
+        final int volumePercent = Prefs.volume(this);
         String text = TextPrep.prepare(this, request.getText());
         speaking = true;
         final int[] frames = {0};
@@ -209,6 +212,7 @@ public class HsVoiceService extends TextToSpeechService {
                 @Override
                 public boolean playSpeech(short[] samples) {
                     if (!speaking) return false;
+                    AudioGain.apply(samples, volumePercent);
                     if (audioBytes.length < samples.length * 2) {
                         audioBytes = new byte[samples.length * 2];
                     }
