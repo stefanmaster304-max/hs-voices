@@ -4,6 +4,8 @@ import android.content.Context;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Text preprocessing before synthesis.
@@ -16,6 +18,11 @@ import java.util.Map;
  * instead of just the number. There is no forced default dictionary;
  * any symbol reading can be overridden by an entry in the user's own
  * dictionary (e.g. "×=vezes" or "%=por cento").
+ * URLs: a link is spelled out in full ("https dois pontos barra
+ * barra dominio ponto com barra caminho"), because the frontend
+ * swallows "://" and dots and, on device, everything after the
+ * scheme could go unspoken (Jardel, 2026-12-22). Symbol readings
+ * inside a URL still honour the user's dictionary overrides.
  * Applied in both paths: Speaker (sample) and HsVoiceService (system).
  */
 public final class TextPrep {
@@ -57,11 +64,68 @@ public final class TextPrep {
         SYMBOLS.put('\\', "barra invertida");
     }
 
+    private static final Pattern URL = Pattern.compile(
+            "(?i)\\b(?:https?|ftp)://[^\\s<>\"']+|\\bwww\\.[^\\s<>\"']+");
+
     public static String prepare(Context ctx, String text) {
         if (text == null) return "";
-        String out = expandSymbols(ctx, text);
+        String out = expandSymbols(ctx, expandUrls(ctx, text));
         if (Prefs.readEmojis(ctx)) return out;
         return stripEmojis(out);
+    }
+
+    static String expandUrls(Context ctx, String text) {
+        Matcher m = URL.matcher(text);
+        if (!m.find()) return text;
+        Map<String, String> user = DictManager.entries(ctx);
+        StringBuilder out = new StringBuilder(text.length() + 32);
+        int pos = 0;
+        do {
+            String url = m.group();
+            // Sentence punctuation stuck to the end is not part of
+            // the link; keep it outside the expansion.
+            int end = url.length();
+            while (end > 0 && ".,;:!?)]}\u201d\u2019".indexOf(url.charAt(end - 1)) >= 0) end--;
+            String tail = url.substring(end);
+            url = url.substring(0, end);
+            out.append(text, pos, m.start());
+            out.append(' ');
+            for (int i = 0; i < url.length(); i++) {
+                char c = url.charAt(i);
+                if (Character.isLetterOrDigit(c)) {
+                    out.append(c);
+                } else {
+                    String spoken = spokenChar(user, c);
+                    if (spoken != null) out.append(' ').append(spoken).append(' ');
+                    else out.append(' ');
+                }
+            }
+            out.append(' ').append(tail);
+            pos = m.end();
+        } while (m.find());
+        out.append(text, pos, text.length());
+        return out.toString().replaceAll(" {2,}", " ").trim();
+    }
+
+    private static String spokenChar(Map<String, String> user, char c) {
+        String override = user.get(String.valueOf(c));
+        if (override != null) return override;
+        switch (c) {
+            case ':': return "dois pontos";
+            case '/': return "barra";
+            case '.': return "ponto";
+            case '-': return "hífen";
+            case '_': return "sublinhado";
+            case '?': return "interrogação";
+            case '#': return "hashtag";
+            case '@': return "arroba";
+            case '%': return "por cento";
+            case '=': return "igual";
+            case '&': return "e";
+            case '+': return "mais";
+            case '~': return "til";
+            default: return SYMBOLS.get(c);
+        }
     }
 
     static String expandSymbols(Context ctx, String text) {
