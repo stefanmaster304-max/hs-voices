@@ -31,10 +31,13 @@ public class WelcomeActivity extends Activity {
                 "nenhuma pessoa real clonada.", 18));
 
         if (!HsConfig.TELEGRAM_USERNAME.isEmpty()) {
-            content.addView(Ui.button(this, "Falar com o desenvolvedor no Telegram",
+            content.addView(Ui.button(this, "Falar com o desenvolvedor",
                     v -> startActivity(new Intent(Intent.ACTION_VIEW,
                             Uri.parse("https://t.me/" + HsConfig.TELEGRAM_USERNAME)))));
         }
+        content.addView(Ui.button(this, "Visitar nosso site",
+                v -> startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse(HsConfig.SITE_URL)))));
         content.addView(Ui.button(this, "Concluir", v -> {
             Prefs.setWelcomeSeen(this, true);
             startActivity(new Intent(this, MainActivity.class));

@@ -3,6 +3,7 @@ package com.hsvoices.app;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -56,6 +57,12 @@ public class SettingsActivity extends Activity {
                 v -> UpdateManager.check(this)));
         content.addView(Ui.button(this, "Sobre o HS Voices",
                 v -> startActivity(new Intent(this, WelcomeActivity.class))));
+        content.addView(Ui.button(this, "Visitar nosso site",
+                v -> startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse(HsConfig.SITE_URL)))));
+        content.addView(Ui.button(this, "Falar com o desenvolvedor",
+                v -> startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://t.me/" + HsConfig.TELEGRAM_USERNAME)))));
 
         setContentView(Ui.scroll(this, content));
     }

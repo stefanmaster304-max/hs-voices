@@ -4,9 +4,12 @@ package com.hsvoices.app;
 public final class HsConfig {
     private HsConfig() {}
 
-    // TODO(Jardel): seu nome de usuário do Telegram, sem o @ (ex.: "jardel123").
-    // Enquanto estiver vazio, o botão do Telegram fica oculto.
-    public static final String TELEGRAM_USERNAME = "";
+    // Telegram do desenvolvedor, sem o @.
+    public static final String TELEGRAM_USERNAME = "Jardel_gamer";
+
+    // Site Projetos HS.
+    public static final String SITE_URL =
+            "https://stefanmaster304-max.github.io/projetos-hs/";
 
     // TODO(Jardel): repositório GitHub das atualizações, formato "dono/repo".
     // Enquanto estiver vazio, "Verificar atualizações" avisa que ainda não
