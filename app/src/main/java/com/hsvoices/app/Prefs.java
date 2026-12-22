@@ -30,8 +30,8 @@ public final class Prefs {
 
     public static String voice(Context ctx) {
         String v = get(ctx).getString("voice", HsConfig.DEFAULT_VOICE);
-        // Voice renamed Luana -> Luna (2026-12-21): migrate saved choice.
-        if ("Luana".equalsIgnoreCase(v)) {
+        // Luna replaced by Larissa (2026-12-22): migrate saved choice.
+        if ("Luana".equalsIgnoreCase(v) || "Luna".equalsIgnoreCase(v)) {
             v = HsConfig.DEFAULT_VOICE;
             setVoice(ctx, v);
         }
