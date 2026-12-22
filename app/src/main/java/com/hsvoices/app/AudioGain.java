@@ -11,7 +11,7 @@ final class AudioGain {
     private AudioGain() {}
 
     /** Above this fraction of full scale the limiter knee begins. */
-    private static final double KNEE = 0.85;
+    private static final double KNEE = 0.75;
 
     static void apply(short[] samples, int volumePercent) {
         if (volumePercent == 100) return;
