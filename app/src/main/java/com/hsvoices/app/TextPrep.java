@@ -64,12 +64,63 @@ public final class TextPrep {
         SYMBOLS.put('\\', "barra invertida");
     }
 
+    // Foreign/tech words whose final letter the frontend nearly
+    // swallows (Jardel: "feed" lost its final sound). Respelled so
+    // the last syllable is heard; a user dictionary entry for the
+    // same word always wins.
+    private static final Map<String, String> PRONUNCIATIONS = new HashMap<>();
+    static {
+        PRONUNCIATIONS.put("feed", "fídi");
+        PRONUNCIATIONS.put("headset", "rédseti");
+        PRONUNCIATIONS.put("notebook", "noutibúqui");
+        PRONUNCIATIONS.put("download", "dáuloudi");
+        PRONUNCIATIONS.put("upload", "aploudi");
+        PRONUNCIATIONS.put("bluetooth", "blutufi");
+        PRONUNCIATIONS.put("smartphone", "esmartifouni");
+        PRONUNCIATIONS.put("internet", "internéti");
+        PRONUNCIATIONS.put("site", "saiti");
+        PRONUNCIATIONS.put("link", "linqui");
+        PRONUNCIATIONS.put("mouse", "máusi");
+        PRONUNCIATIONS.put("touch", "tátchi");
+        PRONUNCIATIONS.put("chat", "tchéti");
+        PRONUNCIATIONS.put("check", "tchéqui");
+        PRONUNCIATIONS.put("backup", "béquipi");
+        PRONUNCIATIONS.put("setup", "sétapi");
+        PRONUNCIATIONS.put("login", "lógui");
+        PRONUNCIATIONS.put("podcast", "pódicasti");
+        PRONUNCIATIONS.put("streaming", "estrímingui");
+        PRONUNCIATIONS.put("software", "sóftuer");
+        PRONUNCIATIONS.put("hardware", "rárduer");
+        PRONUNCIATIONS.put("update", "apdeiti");
+        PRONUNCIATIONS.put("feedback", "fidibéqui");
+        PRONUNCIATIONS.put("wifi", "uaifai");
+        PRONUNCIATIONS.put("wi-fi", "uaifai");
+    }
+    private static final Pattern PRON_WORD = Pattern.compile(
+            "(?i)(?<![\\w\u00c0-\u00ff])(" + String.join("|", PRONUNCIATIONS.keySet())
+            + ")(?![\\w\u00c0-\u00ff])");
+
+    static String expandPronunciations(Context ctx, String text) {
+        Matcher m = PRON_WORD.matcher(text);
+        if (!m.find()) return text;
+        Map<String, String> user = DictManager.entries(ctx);
+        StringBuffer out = new StringBuffer();
+        do {
+            String word = m.group(1).toLowerCase(java.util.Locale.ROOT);
+            String userPron = user.get(word);
+            m.appendReplacement(out, Matcher.quoteReplacement(
+                    userPron != null ? userPron : PRONUNCIATIONS.get(word)));
+        } while (m.find());
+        m.appendTail(out);
+        return out.toString();
+    }
+
     private static final Pattern URL = Pattern.compile(
             "(?i)\\b(?:https?|ftp)://[^\\s<>\"']+|\\bwww\\.[^\\s<>\"']+");
 
     public static String prepare(Context ctx, String text) {
         if (text == null) return "";
-        String out = expandSymbols(ctx, expandUrls(ctx, text));
+        String out = expandPronunciations(ctx, expandSymbols(ctx, expandUrls(ctx, text)));
         if (Prefs.readEmojis(ctx)) return out;
         return stripEmojis(out);
     }
