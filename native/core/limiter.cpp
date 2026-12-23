@@ -23,7 +23,8 @@ namespace RHVoice
     gain_db(0),
     rms_coef(0),
     attack_coef(0),
-    release_coef(0)
+    release_coef(0),
+    speech_coef(0)
   {
   }
 
@@ -39,12 +40,30 @@ namespace RHVoice
     const double threshold=-28.0;
     const double ratio=3.0;
     double target=(rms_db>threshold)?-(rms_db-threshold)*(1.0-1.0/ratio):0.0;
-    if(rms_db>-48.0)
-      target+=4.0;
+    /* Makeup only during real speech, faded in above -36 dB RMS, so
+       the background micro-noise floor between and around phrases is
+       never lifted. Below -42 dB a gentle downward expander pushes
+       the floor further down instead. */
+    if(rms_db>-36.0)
+      {
+        double frac=(rms_db+36.0)/12.0;
+        if(frac>1.0)
+          frac=1.0;
+        target+=4.0*frac;
+      }
+    else if(rms_db<-42.0)
+      {
+        double cut=(-42.0-rms_db)*0.75;
+        if(cut>15.0)
+          cut=15.0;
+        target-=cut;
+      }
     double ceiling_db=-1.5-amp2db(volume);
     if(target>ceiling_db-peak_db)
       target=ceiling_db-peak_db;
-    double coef=(target<gain_db)?attack_coef:release_coef;
+    /* Gain rises slowly in general (no pumping), but fast when real
+       speech is present, so the expander never eats a phrase onset. */
+    double coef=(target<gain_db)?attack_coef:((rms_db>-36.0)?speech_coef:release_coef);
     gain_db=target+coef*(gain_db-target);
     double out=s*db2amp(gain_db);
     double limit=0.85/volume;
@@ -61,6 +80,7 @@ namespace RHVoice
     rms_coef=1.0-std::exp(-1.0/(0.02*sample_rate));
     attack_coef=std::exp(-1.0/(0.006*sample_rate));
     release_coef=std::exp(-1.0/(0.4*sample_rate));
+    speech_coef=std::exp(-1.0/(0.03*sample_rate));
 }
 
   void limiter::on_input()
