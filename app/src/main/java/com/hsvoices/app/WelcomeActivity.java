@@ -17,8 +17,9 @@ public class WelcomeActivity extends Activity {
         content.addView(Ui.text(this, "Bem-vindo ao HS Voices", 26));
         content.addView(Ui.text(this,
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
-                "de vozes HTS. A voz principal é a Luna, em português " +
-                "brasileiro, e a Letícia e a Beatriz também estão " +
+                "de vozes HTS. A voz principal é a Beatriz, a nossa " +
+                "segunda voz desenvolvida por nós, em português " +
+                "brasileiro, e a Luna e a Letícia também estão " +
                 "incluídas como vozes adicionais selecionáveis nas " +
                 "configurações, leves e rápidas " +
                 "para acompanhar você o dia inteiro, " +

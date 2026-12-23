@@ -1,16 +1,15 @@
 # HS Voices
 
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
-(Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Luna** (português brasileiro), treinada a partir do
-LuaNovaDataset (MIT, voz sintética, nenhuma pessoa real clonada),
-aprovada pelo ouvido de Jardel. A **Letícia** (Letícia-F123) e a
-**Beatriz** também estão incluídas como vozes adicionais selecionáveis
-nas Configurações, com o volume das três igualado por medição: o
+(Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Beatriz**, a nossa segunda voz desenvolvida por nós
+(português brasileiro), aprovada pelo ouvido de Jardel. A **Luna**
+(primeira voz do projeto) e a **Letícia** (Letícia-F123) também estão
+incluídas como vozes adicionais selecionáveis nas Configurações: o
 projeto reúne vozes de código aberto em português compatíveis com HTS.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Luna, Letícia e Beatriz embutidas em `app/src/main/assets/`, sem download de pacotes de
+Beatriz, Luna e Letícia embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -21,7 +20,7 @@ vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 - Interface principal com apenas duas opções: botão Configurações e
   botão "Ir às configurações de texto para fala do sistema". Todo o
   resto mora nas Configurações.
-- Serviço de voz do sistema (TalkBack e outros aplicativos usam a Luna).
+- Serviço de voz do sistema (TalkBack e outros aplicativos usam a voz escolhida, Beatriz por padrão).
 - Configurações: voz padrão (lista preparada para futuras vozes em
   `assets/voices/<id>/`), volume, velocidade e tonalidade independentes
   do leitor de tela, reproduzir amostra de voz, leitura de emojis
