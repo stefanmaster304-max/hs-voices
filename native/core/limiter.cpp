@@ -17,26 +17,50 @@
 
 namespace RHVoice
 {
-  limiter::limiter(double volume):
-    threshold(-amp2db(volume)-1),
-    ratio(-threshold),
-    slope(1.0-(1.0/ratio))
+  limiter::limiter(double volume_):
+    volume(volume_),
+    rms_env(0),
+    gain_db(0),
+    rms_coef(0),
+    attack_coef(0),
+    release_coef(0)
   {
   }
 
   void limiter::process_sample()
   {
     sample_type s=window.front();
-    sample_type v=*(ordering.rbegin());
+    sample_type peak=*(ordering.rbegin());
     window.pop();
     ordering.erase(ordering.find(std::abs(s)));
-    output.push_back(s*compute_gain(env_comp(v)));
+    rms_env+=rms_coef*(static_cast<double>(s)*s-rms_env);
+    double rms_db=amp2db(std::sqrt(rms_env)+1e-9);
+    double peak_db=amp2db(static_cast<double>(peak)+1e-9);
+    const double threshold=-28.0;
+    const double ratio=3.0;
+    double target=(rms_db>threshold)?-(rms_db-threshold)*(1.0-1.0/ratio):0.0;
+    if(rms_db>-48.0)
+      target+=4.0;
+    double ceiling_db=-1.5-amp2db(volume);
+    if(target>ceiling_db-peak_db)
+      target=ceiling_db-peak_db;
+    double coef=(target<gain_db)?attack_coef:release_coef;
+    gain_db=target+coef*(gain_db-target);
+    double out=s*db2amp(gain_db);
+    double limit=0.85/volume;
+    if(out>limit)
+      out=limit;
+    else if(out<-limit)
+      out=-limit;
+    output.push_back(static_cast<sample_type>(out));
 }
 
   void limiter::do_initialize()
   {
-    window_size=static_cast<std::size_t>(0.005*sample_rate);
-    env_comp.init(sample_rate);
+    window_size=static_cast<std::size_t>(0.01*sample_rate);
+    rms_coef=1.0-std::exp(-1.0/(0.02*sample_rate));
+    attack_coef=std::exp(-1.0/(0.006*sample_rate));
+    release_coef=std::exp(-1.0/(0.4*sample_rate));
 }
 
   void limiter::on_input()
