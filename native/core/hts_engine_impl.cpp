@@ -33,6 +33,7 @@ namespace RHVoice
     int_key("key",200,50,500),
     emph_shift("emph_shift",0,-12,12),
     base_pitch_shift("pitch_shift",0,-12,12),
+    lf0_scale("lf0_scale",1.0,0.3,1.0),
     input(0),
     output(0),
     rate(1.0),
@@ -73,6 +74,7 @@ namespace RHVoice
     cfg2.register_setting(int_key);
     cfg2.register_setting(emph_shift);
     cfg2.register_setting(base_pitch_shift);
+    cfg2.register_setting(lf0_scale);
     cfg2.load(path::join(data_path,"voice.params"));
     if(int_key.is_set())
       pitch_editor.set_key(int_key);
