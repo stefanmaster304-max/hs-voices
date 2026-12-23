@@ -75,22 +75,16 @@ namespace RHVoice
     void do_initialize();
     void process_sample();
 
-    /* HS Voices: gentle compressor + lookahead ceiling, so a voice
-       with high crest factor (Beatriz) does not jump in volume or
-       burst on strong syllables. Threshold/ratio act on a 20 ms RMS
-       envelope; makeup only while speaking; gain falls in ~6 ms and
-       rises over ~400 ms, so it never pumps. The ceiling keeps the
-       output (after the volume stage) below -1.5 dBFS. */
+    /* HS Voices: lookahead peak ceiling only, keeping the output
+       (after the volume stage) below -1.5 dBFS without compressing
+       dynamics or gating quiet consonants and S sounds. */
     const double volume;
     std::size_t window_size;
     std::queue<sample_type> window;
     std::multiset<sample_type> ordering;
-    double rms_env;
     double gain_db;
-    double rms_coef;
     double attack_coef;
     double release_coef;
-    double speech_coef;
   };
 }
 #endif
