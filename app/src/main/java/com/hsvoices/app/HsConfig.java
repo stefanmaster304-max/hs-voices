@@ -19,6 +19,6 @@ public final class HsConfig {
     public static final String LANGUAGE_DIR = "Brazilian-Portuguese";
     public static final String DEFAULT_VOICE = "Beatriz";
     public static final String SAMPLE_TEXT =
-            Olá, eu sou a Beatriz, a voz principal do HS Voices. " +
+            "Olá, eu sou a Beatriz, a voz principal do HS Voices. " +
             "Que alegria falar com você! Vamos conversar?";
 }
