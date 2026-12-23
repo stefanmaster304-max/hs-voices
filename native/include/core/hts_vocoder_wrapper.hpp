@@ -33,7 +33,7 @@ namespace RHVoice
     hts_vocoder_wrapper(hts_vocoder_wrapper&)=delete;
     hts_vocoder_wrapper& operator=(hts_vocoder_wrapper&)=delete;
     ~hts_vocoder_wrapper();
-    void init(_HTS_Engine*, pitch::editor*, double, double lf0_scale=1.0, double key=200);
+    void init(_HTS_Engine*, pitch::editor*, double, double lf0_scale=1.0, double key=200, double bap_scale=1.0);
     void clear();
     void synth(std::size_t i, std::size_t n);
     void finish();
@@ -57,6 +57,7 @@ namespace RHVoice
     std::queue<frame_t> fq;
     double pitch_shift{0};
     double lf0_scale{1.0};
+    double bap_scale{1.0};
     double lf0_mean{5.3};
   };
 }

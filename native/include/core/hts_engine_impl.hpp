@@ -120,6 +120,11 @@ namespace RHVoice
       return lf0_scale;
 }
 
+    double get_bap_scale() const
+    {
+      return bap_scale;
+}
+
     double get_key() const
     {
       return int_key;
@@ -151,6 +156,7 @@ namespace RHVoice
     numeric_property<double> emph_shift;
     numeric_property<double> base_pitch_shift;
     numeric_property<double> lf0_scale;
+    numeric_property<double> bap_scale;
     std::unique_ptr<equalizer> eq;
     std::unique_ptr<unit_db> units;
 

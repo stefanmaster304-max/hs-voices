@@ -137,7 +137,7 @@ namespace RHVoice
     check_units();
     set_speed();
     queue_labels();
-    vocoder.init(engine.get(), &pitch_editor, pitch_shift, get_lf0_scale(), get_key());
+    vocoder.init(engine.get(), &pitch_editor, pitch_shift, get_lf0_scale(), get_key(), get_bap_scale());
     while(fill_lab_view())
       {
         HTS_Engine_refresh(engine.get());

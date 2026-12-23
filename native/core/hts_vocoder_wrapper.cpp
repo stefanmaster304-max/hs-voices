@@ -24,13 +24,14 @@ namespace RHVoice
   hts_vocoder_wrapper::hts_vocoder_wrapper()
   {}
 
-  void hts_vocoder_wrapper::init(_HTS_Engine* e, pitch::editor* ed, double psh, double lf0_scale_, double key)
+  void hts_vocoder_wrapper::init(_HTS_Engine* e, pitch::editor* ed, double psh, double lf0_scale_, double key, double bap_scale_)
   {
     vocoder.reset(new _HTS_Vocoder);
     engine=e;
     pitch_editor=ed;
     pitch_shift=psh;
     lf0_scale=lf0_scale_;
+    bap_scale=bap_scale_;
     lf0_mean=std::log(key);
     HTS_Vocoder_initialize(vocoder.get(),
                            HTS_ModelSet_get_vector_length(&engine->ms, 0) - 1,
@@ -98,6 +99,9 @@ namespace RHVoice
             if(v>0)
               v=0;
             v=std::pow(10.0, v/10.0);
+            /* HS Voices: bap_scale<1 reduces background hiss
+               (band aperiodicity) without muffling the voice. */
+            v*=bap_scale;
             if(v>1)
               v=1;    
           }
