@@ -90,6 +90,7 @@ namespace RHVoice
     double rms_coef;
     double attack_coef;
     double release_coef;
+    double speech_coef;
   };
 }
 #endif
