@@ -115,6 +115,16 @@ namespace RHVoice
       return gain;
 }
 
+    double get_lf0_scale() const
+    {
+      return lf0_scale;
+}
+
+    double get_key() const
+    {
+      return int_key;
+}
+
     double get_native_rate() const
     {
       return native_rate;
@@ -140,6 +150,7 @@ namespace RHVoice
     numeric_property<unsigned int> int_key;
     numeric_property<double> emph_shift;
     numeric_property<double> base_pitch_shift;
+    numeric_property<double> lf0_scale;
     std::unique_ptr<equalizer> eq;
     std::unique_ptr<unit_db> units;
 
