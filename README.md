@@ -2,15 +2,14 @@
 
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Beatriz**, a nossa segunda voz desenvolvida por nós
-(português brasileiro), aprovada pelo ouvido de Jardel. A **Luna**
-(primeira voz do projeto), a **Letícia** (Letícia-F123) e o **Rafael**
+(português brasileiro), aprovada pelo ouvido de Jardel. A **Letícia** (Letícia-F123) e o **Rafael**
 (mais nova voz desenvolvida por nós) também estão
 incluídas como vozes adicionais selecionáveis nas Configurações: o
 projeto reúne vozes de código aberto em português compatíveis com HTS.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Beatriz, Luna, Letícia e Rafael embutidas em `app/src/main/assets/`, sem download de pacotes de
+Beatriz, Letícia e Rafael embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -82,8 +81,10 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   avisos de licença mantidos e sem usar nome nem ícone do RHVoice.
   Ver `LICENSE.md` e `licenses/`.
 - Dados do idioma português brasileiro: do projeto RHVoice (família GPL).
-- Voz Luna: treinada do LuaNovaDataset (licença MIT), voz sintética
-  em português brasileiro, nenhuma pessoa real clonada.
+- Voz Luna: temporariamente removida (2026-12-23) para retreinamento
+  visando melhorar a estabilidade dela; volta em uma próxima versão.
+  Treinada do LuaNovaDataset (licença MIT), voz sintética em
+  português brasileiro, nenhuma pessoa real clonada.
 - Voz Letícia: **Letícia-F123** (© Olga Yakovleva e Fernando H. F.
   Botelho), incluída sem modificações no modelo (parâmetros
   originais), distribuída sob a licença **Creative Commons

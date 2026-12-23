@@ -19,7 +19,7 @@ public class WelcomeActivity extends Activity {
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
                 "de vozes HTS. A voz principal é a Beatriz, a nossa " +
                 "segunda voz desenvolvida por nós, em português " +
-                "brasileiro, e a Luna, a Letícia e o Rafael, a nossa " +
+                "brasileiro, e a Letícia e o Rafael, a nossa " +
                 "mais nova voz desenvolvida por nós, também estão " +
                 "incluídas como vozes adicionais selecionáveis nas " +
                 "configurações, leves e rápidas " +
@@ -31,6 +31,9 @@ public class WelcomeActivity extends Activity {
                 "verifica atualizações.\n\n" +
                 "Desenvolvedores: Jardel e Pablo. Cérebro principal: Ana.\n" +
                 "Motor de síntese: RHVoice (código aberto).\n\n" +
+                "Aviso: a voz Luna foi temporariamente removida porque " +
+                "estamos fazendo um retreinamento para melhorar a " +
+                "estabilidade dela. Ela volta em uma próxima versão.\n\n" +
                 "Créditos da voz Luna: treinada do LuaNovaDataset " +
                 "(licença MIT), voz sintética em português brasileiro, " +
                 "nenhuma pessoa real clonada.\n\n" +
