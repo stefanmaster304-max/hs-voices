@@ -24,12 +24,14 @@ namespace RHVoice
   hts_vocoder_wrapper::hts_vocoder_wrapper()
   {}
 
-  void hts_vocoder_wrapper::init(_HTS_Engine* e, pitch::editor* ed, double psh)
+  void hts_vocoder_wrapper::init(_HTS_Engine* e, pitch::editor* ed, double psh, double lf0_scale_, double key)
   {
     vocoder.reset(new _HTS_Vocoder);
     engine=e;
     pitch_editor=ed;
     pitch_shift=psh;
+    lf0_scale=lf0_scale_;
+    lf0_mean=std::log(key);
     HTS_Vocoder_initialize(vocoder.get(),
                            HTS_ModelSet_get_vector_length(&engine->ms, 0) - 1,
                            0,
@@ -127,7 +129,11 @@ namespace RHVoice
             lf0=pitch_editor->get_result(f.index);
           }
         if(f.voiced)
-          lf0+=pitch_shift;
+          {
+            /* HS Voices: compress intonation deviation around the
+               voice key so pitch does not rise and fall too much. */
+            lf0=lf0_mean+lf0_scale*(lf0-lf0_mean)+pitch_shift;
+          }
         HTS_Vocoder_synthesize(vocoder.get(),
                                nspec - 1,
                                lf0,
