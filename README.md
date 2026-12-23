@@ -3,13 +3,14 @@
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Beatriz**, a nossa segunda voz desenvolvida por nós
 (português brasileiro), aprovada pelo ouvido de Jardel. A **Luna**
-(primeira voz do projeto) e a **Letícia** (Letícia-F123) também estão
+(primeira voz do projeto), a **Letícia** (Letícia-F123) e o **Rafael**
+(mais nova voz desenvolvida por nós) também estão
 incluídas como vozes adicionais selecionáveis nas Configurações: o
 projeto reúne vozes de código aberto em português compatíveis com HTS.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Beatriz, Luna e Letícia embutidas em `app/src/main/assets/`, sem download de pacotes de
+Beatriz, Luna, Letícia e Rafael embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -96,6 +97,12 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   https://www.apache.org/licenses/LICENSE-2.0 — nenhuma pessoa real
   clonada. Créditos em
   `app/src/main/assets/voices/beatriz/CREDITOS-LICENCA.md`.
+- Voz Rafael: treinada pela equipe HS Voices a partir de corpus
+  sintético gerado com a voz Rafael do Kokoro pt-BR (Canora),
+  licença **Apache License 2.0** —
+  https://www.apache.org/licenses/LICENSE-2.0 — nenhuma pessoa real
+  clonada. Créditos em
+  `app/src/main/assets/voices/rafael/CREDITOS-LICENCA.md`.
 - Boost (headers em `external/libs/boost/include`): Boost Software
   License 1.0.
 
