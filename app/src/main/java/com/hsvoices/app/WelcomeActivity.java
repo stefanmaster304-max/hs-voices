@@ -18,8 +18,9 @@ public class WelcomeActivity extends Activity {
         content.addView(Ui.text(this,
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
                 "de vozes HTS. A voz principal é a Luna, em português " +
-                "brasileiro, e a Letícia também está incluída como voz " +
-                "adicional selecionável nas configurações, leve e rápida " +
+                "brasileiro, e a Letícia e a Beatriz também estão " +
+                "incluídas como vozes adicionais selecionáveis nas " +
+                "configurações, leves e rápidas " +
                 "para acompanhar você o dia inteiro, " +
                 "lendo mensagens, livros e tudo o que passar pela tela.\n\n" +
                 "Nas configurações você escolhe a voz padrão, ajusta volume, " +
@@ -35,7 +36,11 @@ public class WelcomeActivity extends Activity {
                 "Yakovleva e Fernando H. F. Botelho, voz aberta " +
                 "distribuída sob a licença Creative Commons " +
                 "Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0): " +
-                "https://creativecommons.org/licenses/by-sa/4.0/", 18));
+                "https://creativecommons.org/licenses/by-sa/4.0/\n\n" +
+                "Créditos da voz Beatriz: treinada pela equipe HS " +
+                "Voices a partir de corpus sintético gerado com a voz " +
+                "Beatriz do Kokoro pt-BR (Canora), licença Apache 2.0: " +
+                "https://www.apache.org/licenses/LICENSE-2.0", 18));
 
         if (!HsConfig.TELEGRAM_USERNAME.isEmpty()) {
             content.addView(Ui.button(this, "Falar com o desenvolvedor",

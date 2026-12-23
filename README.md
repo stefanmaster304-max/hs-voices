@@ -3,13 +3,14 @@
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Luna** (português brasileiro), treinada a partir do
 LuaNovaDataset (MIT, voz sintética, nenhuma pessoa real clonada),
-aprovada pelo ouvido de Jardel. A **Letícia** (Letícia-F123) também
-está incluída como voz adicional selecionável nas Configurações: o
+aprovada pelo ouvido de Jardel. A **Letícia** (Letícia-F123) e a
+**Beatriz** também estão incluídas como vozes adicionais selecionáveis
+nas Configurações, com o volume das três igualado por medição: o
 projeto reúne vozes de código aberto em português compatíveis com HTS.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Luna e Letícia embutidas em `app/src/main/assets/`, sem download de pacotes de
+Luna, Letícia e Beatriz embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -90,6 +91,12 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   https://creativecommons.org/licenses/by-sa/4.0/ — com atribuição e
   compartilhamento igual. Créditos em
   `app/src/main/assets/voices/leticia/CREDITOS-LICENCA.md`.
+- Voz Beatriz: treinada pela equipe HS Voices a partir de corpus
+  sintético gerado com a voz Beatriz do Kokoro pt-BR (Canora),
+  licença **Apache License 2.0** —
+  https://www.apache.org/licenses/LICENSE-2.0 — nenhuma pessoa real
+  clonada. Créditos em
+  `app/src/main/assets/voices/beatriz/CREDITOS-LICENCA.md`.
 - Boost (headers em `external/libs/boost/include`): Boost Software
   License 1.0.
 
