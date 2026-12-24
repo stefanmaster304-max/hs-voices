@@ -19,8 +19,9 @@ public class WelcomeActivity extends Activity {
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
                 "de vozes HTS. A voz principal é a Beatriz, a nossa " +
                 "segunda voz desenvolvida por nós, em português " +
-                "brasileiro, e a Letícia, o Rafael, o Fábio e o John, " +
-                "a nossa mais nova voz desenvolvida por nós, também " +
+                "brasileiro, e a Letícia, o Rafael, o Fábio, o John e a " +
+                "Julie, a nossa mais nova voz desenvolvida por nós, " +
+                "também " +
                 "estão " +
                 "incluídas como vozes adicionais selecionáveis nas " +
                 "configurações, leves e rápidas " +
@@ -56,6 +57,12 @@ public class WelcomeActivity extends Activity {
                 "Voices a partir da voz Rafael do Kokoro pt-BR " +
                 "(Canora), licença Apache 2.0: " +
                 "https://www.apache.org/licenses/LICENSE-2.0\n\n" +
+                "Créditos da voz Julie: voz de uma amiga do Jardel, " +
+                "adaptada pela equipe HS Voices sobre a base da " +
+                "voz Luna (modelo nosso, treinado do " +
+                "LuaNovaDataset, licença MIT), com autorização " +
+                "dela; nenhuma gravação bruta dela é " +
+                "distribuída.\n\n" +
                 "Créditos da voz Fábio: treinada pela equipe HS " +
                 "Voices a partir de corpus sintético gerado com a voz " +
                 "Santa do Kokoro pt-BR (Canora), licença Apache 2.0: " +

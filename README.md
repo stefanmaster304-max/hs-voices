@@ -2,15 +2,15 @@
 
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Beatriz**, a nossa segunda voz desenvolvida por nós
-(português brasileiro), aprovada pelo ouvido de Jardel. A **Letícia** (Letícia-F123), o **Rafael**, o **Fábio** e o **John**
-(mais nova voz desenvolvida por nós, a voz do próprio desenvolvedor
-Jardel) também estão
+(português brasileiro), aprovada pelo ouvido de Jardel. A **Letícia** (Letícia-F123), o **Rafael**, o **Fábio**, o **John**
+(a voz do próprio desenvolvedor Jardel) e a **Julie** (mais nova voz
+desenvolvida por nós) também estão
 incluídas como vozes adicionais selecionáveis nas Configurações: o
 projeto reúne vozes de código aberto em português compatíveis com HTS.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Beatriz, Letícia, Rafael, Fábio e John embutidas em `app/src/main/assets/`, sem download de pacotes de
+Beatriz, Letícia, Rafael, Fábio, John e Julie embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -111,6 +111,12 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   gravações de Jardel feitas e autorizadas por ele; nenhuma gravação
   bruta dele é distribuída. Créditos em
   `app/src/main/assets/voices/john/CREDITOS-LICENCA.md`.
+- Voz Julie: voz de uma amiga do Jardel, modelo HTS adaptado pela
+  equipe HS Voices sobre a base da voz Luna (modelo nosso, treinado
+  do LuaNovaDataset, licença **MIT**), em direção a gravações dela
+  autorizadas por ela para este projeto, com o ritmo de fala dela;
+  nenhuma gravação bruta dela é distribuída. Créditos em
+  `app/src/main/assets/voices/julie/CREDITOS-LICENCA.md`.
 - Voz Fábio: treinada pela equipe HS Voices a partir de corpus
   sintético gerado com a voz Santa do Kokoro pt-BR (Canora),
   licença **Apache License 2.0** —

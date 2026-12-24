@@ -1,6 +1,6 @@
 # Créditos e licença da voz John
 
-Voz **John**, a mais nova voz desenvolvida pela equipe HS Voices
+Voz **John**, desenvolvida pela equipe HS Voices
 (Jardel e Pablo, com Ana). É a voz do próprio desenvolvedor Jardel:
 modelo HTS adaptado a partir da voz Rafael (corpus sintético gerado
 com a voz Rafael do **Kokoro pt-BR (Canora)**, licença **Apache
