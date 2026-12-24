@@ -19,7 +19,7 @@ public class WelcomeActivity extends Activity {
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
                 "de vozes HTS. A voz principal é a Beatriz, a nossa " +
                 "segunda voz desenvolvida por nós, em português " +
-                "brasileiro, e a Letícia e o Rafael, a nossa " +
+                "brasileiro, e a Letícia, o Rafael e o Fábio, a nossa " +
                 "mais nova voz desenvolvida por nós, também estão " +
                 "incluídas como vozes adicionais selecionáveis nas " +
                 "configurações, leves e rápidas " +
@@ -49,6 +49,10 @@ public class WelcomeActivity extends Activity {
                 "Créditos da voz Rafael: treinada pela equipe HS " +
                 "Voices a partir de corpus sintético gerado com a voz " +
                 "Rafael do Kokoro pt-BR (Canora), licença Apache 2.0: " +
+                "https://www.apache.org/licenses/LICENSE-2.0\n\n" +
+                "Créditos da voz Fábio: treinada pela equipe HS " +
+                "Voices a partir de corpus sintético gerado com a voz " +
+                "Santa do Kokoro pt-BR (Canora), licença Apache 2.0: " +
                 "https://www.apache.org/licenses/LICENSE-2.0", 18));
 
         if (!HsConfig.TELEGRAM_USERNAME.isEmpty()) {
