@@ -2,14 +2,15 @@
 
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Beatriz**, a nossa segunda voz desenvolvida por nós
-(português brasileiro), aprovada pelo ouvido de Jardel. A **Letícia** (Letícia-F123), o **Rafael** e o **Fábio**
-(mais nova voz desenvolvida por nós) também estão
+(português brasileiro), aprovada pelo ouvido de Jardel. A **Letícia** (Letícia-F123), o **Rafael**, o **Fábio** e o **John**
+(mais nova voz desenvolvida por nós, a voz do próprio desenvolvedor
+Jardel) também estão
 incluídas como vozes adicionais selecionáveis nas Configurações: o
 projeto reúne vozes de código aberto em português compatíveis com HTS.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Beatriz, Letícia, Rafael e Fábio embutidas em `app/src/main/assets/`, sem download de pacotes de
+Beatriz, Letícia, Rafael, Fábio e John embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -104,6 +105,12 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   https://www.apache.org/licenses/LICENSE-2.0 — nenhuma pessoa real
   clonada. Créditos em
   `app/src/main/assets/voices/rafael/CREDITOS-LICENCA.md`.
+- Voz John: a voz do próprio desenvolvedor Jardel, modelo HTS
+  adaptado pela equipe HS Voices a partir da voz Rafael (corpus
+  sintético Kokoro pt-BR Canora, **Apache License 2.0**) em direção a
+  gravações de Jardel feitas e autorizadas por ele; nenhuma gravação
+  bruta dele é distribuída. Créditos em
+  `app/src/main/assets/voices/john/CREDITOS-LICENCA.md`.
 - Voz Fábio: treinada pela equipe HS Voices a partir de corpus
   sintético gerado com a voz Santa do Kokoro pt-BR (Canora),
   licença **Apache License 2.0** —
