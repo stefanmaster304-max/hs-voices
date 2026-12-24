@@ -1,7 +1,15 @@
 package com.hsvoices.app;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
@@ -94,6 +102,97 @@ public final class UpdateManager {
                         Toast.LENGTH_LONG).show());
             }
         }, "hs-update-check").start();
+    }
+
+
+    private static final String PREFS = "hs_update_notify";
+    private static final String CHANNEL_ID = "atualizacoes";
+    private static final int NOTIFICATION_ID = 1001;
+    private static final long CHECK_INTERVAL_MS = 12L * 60 * 60 * 1000;
+
+    /**
+     * Light check when the app opens: at most once every 12 hours, silent.
+     * When a newer version exists, posts ONE accessible notification per
+     * version; tapping it opens the app straight into the update flow.
+     */
+    public static void checkOnOpen(Activity activity) {
+        if (HsConfig.GITHUB_REPO.isEmpty()) return;
+        SharedPreferences prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        long now = System.currentTimeMillis();
+        if (now - prefs.getLong("last_check", 0) < CHECK_INTERVAL_MS) return;
+        prefs.edit().putLong("last_check", now).apply();
+        new Thread(() -> {
+            try {
+                JSONObject release = fetchNewestRelease();
+                if (release == null) return;
+                String tag = release.optString("tag_name", "");
+                String latest = tag.startsWith("v") ? tag.substring(1) : tag;
+                if (findApkUrl(release) == null) return;
+                if (!isNewer(latest, currentVersion(activity))) return;
+                if (latest.equals(prefs.getString("notified_version", ""))) return;
+                activity.runOnUiThread(() -> {
+                    if (postUpdateNotification(activity, latest)) {
+                        prefs.edit().putString("notified_version", latest).apply();
+                    }
+                });
+            } catch (Exception ignored) {
+                // Silent: the manual check in Settings reports errors.
+            }
+        }, "hs-update-notify").start();
+    }
+
+    private static boolean postUpdateNotification(Activity activity, String latest) {
+        if (Build.VERSION.SDK_INT >= 33 && activity.checkSelfPermission(
+                Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            return false;
+        }
+        NotificationManager nm = (NotificationManager)
+                activity.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID,
+                    "Atualizações do HS Voices", NotificationManager.IMPORTANCE_DEFAULT);
+            channel.setDescription("Avisa quando uma nova versão do HS Voices estiver disponível.");
+            nm.createNotificationChannel(channel);
+        }
+        Intent open = new Intent(activity, MainActivity.class);
+        open.putExtra("hs_open_update", true);
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pending = PendingIntent.getActivity(activity, 0, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Notification.Builder(activity, CHANNEL_ID)
+                : new Notification.Builder(activity);
+        Notification notification = builder
+                .setSmallIcon(android.R.drawable.stat_sys_download_done)
+                .setContentTitle("Atualização do HS Voices disponível")
+                .setContentText("Nova versão " + latest + ". Toque para baixar e atualizar.")
+                .setStyle(new Notification.BigTextStyle().bigText(
+                        "A versão " + latest + " do HS Voices já está disponível. " +
+                        "Toque nesta notificação para abrir o aplicativo e baixar a atualização."))
+                .setContentIntent(pending)
+                .setAutoCancel(true)
+                .build();
+        nm.notify(NOTIFICATION_ID, notification);
+        return true;
+    }
+
+    /** Asks for the notification permission once, with an accessible explanation. */
+    public static void maybeRequestNotificationPermission(Activity activity) {
+        if (Build.VERSION.SDK_INT < 33) return;
+        if (activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED) return;
+        SharedPreferences prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (prefs.getBoolean("permission_asked", false)) return;
+        prefs.edit().putBoolean("permission_asked", true).apply();
+        new AlertDialog.Builder(activity)
+                .setTitle("Avisos de atualização")
+                .setMessage("O HS Voices pode avisar você por notificação quando " +
+                        "houver uma nova versão disponível. Quer permitir as notificações?")
+                .setPositiveButton("Permitir", (d, w) -> activity.requestPermissions(
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2001))
+                .setNegativeButton("Agora não", null)
+                .show();
     }
 
     private static final class HttpStatusException extends Exception {

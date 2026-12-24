@@ -38,5 +38,22 @@ public class MainActivity extends Activity {
                             Toast.LENGTH_LONG).show();
                 }));
         setContentView(Ui.scroll(this, content));
+        UpdateManager.maybeRequestNotificationPermission(this);
+        UpdateManager.checkOnOpen(this);
+        handleUpdateIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleUpdateIntent(intent);
+    }
+
+    private void handleUpdateIntent(Intent intent) {
+        if (intent != null && intent.getBooleanExtra("hs_open_update", false)) {
+            intent.removeExtra("hs_open_update");
+            UpdateManager.check(this);
+        }
     }
 }
