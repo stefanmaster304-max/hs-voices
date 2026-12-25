@@ -58,9 +58,8 @@ public class WelcomeActivity extends Activity {
                 "(Canora), licença Apache 2.0: " +
                 "https://www.apache.org/licenses/LICENSE-2.0\n\n" +
                 "Créditos da voz Julie: voz de uma amiga do Jardel, " +
-                "adaptada pela equipe HS Voices sobre a base da " +
-                "voz Luna (modelo nosso, treinado do " +
-                "LuaNovaDataset, licença MIT), com autorização " +
+                "treinada pela equipe HS Voices a partir da voz " +
+                "dela, com autorização " +
                 "dela; nenhuma gravação bruta dela é " +
                 "distribuída.\n\n" +
                 "Créditos da voz Fábio: treinada pela equipe HS " +

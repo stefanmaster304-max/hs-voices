@@ -111,11 +111,10 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   gravações de Jardel feitas e autorizadas por ele; nenhuma gravação
   bruta dele é distribuída. Créditos em
   `app/src/main/assets/voices/john/CREDITOS-LICENCA.md`.
-- Voz Julie: voz de uma amiga do Jardel, modelo HTS adaptado pela
-  equipe HS Voices sobre a base da voz Luna (modelo nosso, treinado
-  do LuaNovaDataset, licença **MIT**), em direção a gravações dela
-  autorizadas por ela para este projeto, com o ritmo de fala dela;
-  nenhuma gravação bruta dela é distribuída. Créditos em
+- Voz Julie: voz de uma amiga do Jardel, modelo HTS treinado pela
+  equipe HS Voices a partir de corpus sintético gerado com o
+  VoxCPM2 (OpenBMB) a partir de gravações dela autorizadas por ela
+  para este projeto; nenhuma gravação bruta dela é distribuída. Créditos em
   `app/src/main/assets/voices/julie/CREDITOS-LICENCA.md`.
 - Voz Fábio: treinada pela equipe HS Voices a partir de corpus
   sintético gerado com a voz Santa do Kokoro pt-BR (Canora),
