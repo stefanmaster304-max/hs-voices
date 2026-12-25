@@ -5,7 +5,8 @@ Voz **John**, desenvolvida pela equipe HS Voices
 modelo HTS adaptado a partir da voz Rafael (corpus sintético gerado
 com a voz Rafael do **Kokoro pt-BR (Canora)**, licença **Apache
 License 2.0**: https://www.apache.org/licenses/LICENSE-2.0) em
-direção a gravações da voz de Jardel, feitas e autorizadas por ele
+direção a gravações da voz de Jardel, com corpus enriquecido
+focado nas consoantes difíceis (versão 2.3), feitas e autorizadas por ele
 para este projeto. Nenhuma gravação bruta dele é distribuída, só o
 modelo da voz.
 
