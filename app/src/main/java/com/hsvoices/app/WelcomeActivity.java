@@ -44,6 +44,12 @@ public class WelcomeActivity extends Activity {
                 "distribuída sob a licença Creative Commons " +
                 "Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0): " +
                 "https://creativecommons.org/licenses/by-sa/4.0/\n\n" +
+                "Créditos das vozes Alice, Ana e Sara: vozes novas " +
+                "desenvolvidas pela equipe HS Voices, derivadas da " +
+                "Letícia-F123, de Olga Yakovleva e Fernando H. F. " +
+                "Botelho, distribuídas sob a licença Creative Commons " +
+                "Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0): " +
+                "https://creativecommons.org/licenses/by-sa/4.0/\n\n" +
                 "Créditos da voz Beatriz: treinada pela equipe HS " +
                 "Voices a partir de corpus sintético gerado com a voz " +
                 "Beatriz do Kokoro pt-BR (Canora), licença Apache 2.0: " +

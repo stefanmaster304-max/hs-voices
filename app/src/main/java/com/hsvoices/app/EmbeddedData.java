@@ -26,7 +26,7 @@ import java.util.List;
  */
 public final class EmbeddedData {
     private static final String TAG = "HSVoicesData";
-    private static final String MARKER = ".extracted-v27";
+    private static final String MARKER = ".extracted-v28";
     private static volatile boolean extracted = false;
     private static volatile List<VoiceEntry> voicesCache;
     private static volatile List<String> resourcePathsCache;
@@ -64,6 +64,9 @@ public final class EmbeddedData {
                 deleteTree(new File(new File(root, "voices"), "fabio"));
                 deleteTree(new File(new File(root, "voices"), "john"));
                 deleteTree(new File(new File(root, "voices"), "julie"));
+                deleteTree(new File(new File(root, "voices"), "alice"));
+                deleteTree(new File(new File(root, "voices"), "ana"));
+                deleteTree(new File(new File(root, "voices"), "sara"));
                 extractTree(ctx.getAssets(), "languages", new File(root, "languages"));
                 extractTree(ctx.getAssets(), "voices", new File(root, "voices"));
                 if (!root.exists()) root.mkdirs();

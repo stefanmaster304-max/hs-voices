@@ -3,14 +3,14 @@
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Beatriz**, a nossa segunda voz desenvolvida por nós
 (português brasileiro), aprovada pelo ouvido de Jardel. A **Letícia** (Letícia-F123), o **Rafael**, o **Fábio**, o **John**
-(a voz do próprio desenvolvedor Jardel) e a **Julie** (mais nova voz
-desenvolvida por nós) também estão
+(a voz do próprio desenvolvedor Jardel) e a **Julie**, e as novas vozes **Alice**, **Ana** e **Sara**
+desenvolvidas por nós, também estão
 incluídas como vozes adicionais selecionáveis nas Configurações: o
 projeto reúne vozes de código aberto em português compatíveis com HTS.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Beatriz, Letícia, Rafael, Fábio, John e Julie embutidas em `app/src/main/assets/`, sem download de pacotes de
+Beatriz, Letícia, Rafael, Fábio, John, Julie, Alice, Ana e Sara embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -93,6 +93,14 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   https://creativecommons.org/licenses/by-sa/4.0/ — com atribuição e
   compartilhamento igual. Créditos em
   `app/src/main/assets/voices/leticia/CREDITOS-LICENCA.md`.
+- Vozes Alice, Ana e Sara: novas vozes desenvolvidas pela equipe
+  HS Voices, derivadas da **Letícia-F123** (© Olga Yakovleva e
+  Fernando H. F. Botelho), distribuídas sob a licença **Creative
+  Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)** —
+  https://creativecommons.org/licenses/by-sa/4.0/ — com atribuição e
+  compartilhamento igual. Créditos em
+  `app/src/main/assets/voices/alice/CREDITOS-LICENCA.md`,
+  `ana/CREDITOS-LICENCA.md` e `sara/CREDITOS-LICENCA.md`.
 - Voz Beatriz: treinada pela equipe HS Voices a partir de corpus
   sintético gerado com a voz Beatriz do Kokoro pt-BR (Canora),
   licença **Apache License 2.0** —
