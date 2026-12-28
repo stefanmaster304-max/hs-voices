@@ -16,8 +16,8 @@ android {
         applicationId 'com.hsvoices.app'
         minSdk 24
         targetSdk 34
-        versionCode 25003
-        versionName '2.8'
+        versionCode 25004
+        versionName '2.9'
         ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
         externalNativeBuild {
             ndkBuild {
