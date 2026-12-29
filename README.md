@@ -1,16 +1,16 @@
 # HS Voices
 
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
-(Pablo Henrique Silva), com Ana como cérebro principal. Voz principal: **Beatriz**, a nossa segunda voz desenvolvida por nós
-(português brasileiro), aprovada pelo ouvido de Jardel. A **Letícia** (Letícia-F123), o **Rafael**, o **Fábio**, o **John**
-(a voz do próprio desenvolvedor Jardel) e a **Julie**, e as novas vozes **Alice**, **Ana** e **Sara**
-desenvolvidas por nós, também estão
-incluídas como vozes adicionais selecionáveis nas Configurações: o
-projeto reúne vozes de código aberto em português compatíveis com HTS.
+(Pablo Henrique Silva), com Ana como cérebro principal. Voz principal e
+padrão: **Letícia** (Letícia-F123). A **Alice**, voz nova de treinamento
+direto desenvolvida pela equipe, está incluída como voz adicional
+selecionável nas Configurações. Desde a versão 2.9 (2026-12-29) o
+aplicativo traz somente essas duas vozes: as demais foram retiradas e
+as novas vozes serão retreinadas por treinamento direto.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Beatriz, Letícia, Rafael, Fábio, John, Julie, Alice, Ana e Sara embutidas em `app/src/main/assets/`, sem download de pacotes de
+Letícia e Alice embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -21,7 +21,7 @@ vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 - Interface principal com apenas duas opções: botão Configurações e
   botão "Ir às configurações de texto para fala do sistema". Todo o
   resto mora nas Configurações.
-- Serviço de voz do sistema (TalkBack e outros aplicativos usam a voz escolhida, Beatriz por padrão).
+- Serviço de voz do sistema (TalkBack e outros aplicativos usam a voz escolhida, Letícia por padrão).
 - Configurações: voz padrão (lista preparada para futuras vozes em
   `assets/voices/<id>/`), volume, velocidade e tonalidade independentes
   do leitor de tela, reproduzir amostra de voz, leitura de emojis
@@ -82,10 +82,6 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   avisos de licença mantidos e sem usar nome nem ícone do RHVoice.
   Ver `LICENSE.md` e `licenses/`.
 - Dados do idioma português brasileiro: do projeto RHVoice (família GPL).
-- Voz Luna: temporariamente removida (2026-12-23) para retreinamento
-  visando melhorar a estabilidade dela; volta em uma próxima versão.
-  Treinada do LuaNovaDataset (licença MIT), voz sintética em
-  português brasileiro, nenhuma pessoa real clonada.
 - Voz Letícia: **Letícia-F123** (© Olga Yakovleva e Fernando H. F.
   Botelho), incluída sem modificações no modelo (parâmetros
   originais), distribuída sob a licença **Creative Commons
@@ -93,43 +89,15 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   https://creativecommons.org/licenses/by-sa/4.0/ — com atribuição e
   compartilhamento igual. Créditos em
   `app/src/main/assets/voices/leticia/CREDITOS-LICENCA.md`.
-- Vozes Alice, Ana e Sara: novas vozes desenvolvidas pela equipe
-  HS Voices, derivadas da **Letícia-F123** (© Olga Yakovleva e
-  Fernando H. F. Botelho), distribuídas sob a licença **Creative
-  Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)** —
-  https://creativecommons.org/licenses/by-sa/4.0/ — com atribuição e
-  compartilhamento igual. Créditos em
-  `app/src/main/assets/voices/alice/CREDITOS-LICENCA.md`,
-  `ana/CREDITOS-LICENCA.md` e `sara/CREDITOS-LICENCA.md`.
-- Voz Beatriz: treinada pela equipe HS Voices a partir de corpus
-  sintético gerado com a voz Beatriz do Kokoro pt-BR (Canora),
-  licença **Apache License 2.0** —
-  https://www.apache.org/licenses/LICENSE-2.0 — nenhuma pessoa real
-  clonada. Créditos em
-  `app/src/main/assets/voices/beatriz/CREDITOS-LICENCA.md`.
-- Voz Rafael: treinada pela equipe HS Voices a partir de corpus
-  sintético gerado com a voz Rafael do Kokoro pt-BR (Canora),
-  licença **Apache License 2.0** —
-  https://www.apache.org/licenses/LICENSE-2.0 — nenhuma pessoa real
-  clonada. Créditos em
-  `app/src/main/assets/voices/rafael/CREDITOS-LICENCA.md`.
-- Voz John: a voz do próprio desenvolvedor Jardel, modelo HTS
-  adaptado pela equipe HS Voices a partir da voz Rafael (corpus
-  sintético Kokoro pt-BR Canora, **Apache License 2.0**) em direção a
-  gravações de Jardel feitas e autorizadas por ele; nenhuma gravação
-  bruta dele é distribuída. Créditos em
-  `app/src/main/assets/voices/john/CREDITOS-LICENCA.md`.
-- Voz Julie: voz de uma amiga do Jardel, modelo HTS treinado pela
-  equipe HS Voices a partir de corpus sintético gerado com o
-  VoxCPM2 (OpenBMB) a partir de gravações dela autorizadas por ela
-  para este projeto; nenhuma gravação bruta dela é distribuída. Créditos em
-  `app/src/main/assets/voices/julie/CREDITOS-LICENCA.md`.
-- Voz Fábio: treinada pela equipe HS Voices a partir de corpus
-  sintético gerado com a voz Santa do Kokoro pt-BR (Canora),
-  licença **Apache License 2.0** —
-  https://www.apache.org/licenses/LICENSE-2.0 — nenhuma pessoa real
-  clonada. Créditos em
-  `app/src/main/assets/voices/fabio/CREDITOS-LICENCA.md`.
+- Voz Alice: nova voz desenvolvida pela equipe HS Voices, modelo
+  HTS de **treinamento direto** a partir de corpus sintético em
+  português brasileiro gerado pela equipe (55,2 minutos alinhados),
+  sem base Letícia-F123 e sem adaptação sobre outra voz. Créditos em
+  `app/src/main/assets/voices/alice/CREDITOS-LICENCA.md`.
+- Vozes retiradas na 2.9 (Beatriz, Rafael, Fábio, John, Julie, Ana e
+  Sara): não fazem parte desta versão. Ana e Sara serão retreinadas por
+  treinamento direto; os créditos históricos delas ficam no histórico
+  do repositório.
 - Boost (headers em `external/libs/boost/include`): Boost Software
   License 1.0.
 

@@ -30,10 +30,11 @@ public final class Prefs {
 
     public static String voice(Context ctx) {
         String v = get(ctx).getString("voice", HsConfig.DEFAULT_VOICE);
-        // Luna temporarily removed for retraining (2026-12-23):
-        // saved Luna choice falls back to Beatriz.
-        if ("Luana".equalsIgnoreCase(v) || "Larissa".equalsIgnoreCase(v)
-                || "Luna".equalsIgnoreCase(v)) {
+        // 2.9 (2026-12-29): only Leticia (default) and Alice ship.
+        // A saved choice of any removed voice falls back to Leticia;
+        // a manual Leticia/Alice choice is preserved.
+        if (!"Letícia".equalsIgnoreCase(v) && !"Leticia".equalsIgnoreCase(v)
+                && !"Alice".equalsIgnoreCase(v)) {
             v = HsConfig.DEFAULT_VOICE;
             setVoice(ctx, v);
         }
