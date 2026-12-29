@@ -17,8 +17,8 @@ public final class HsConfig {
     public static final String GITHUB_REPO = "stefanmaster304-max/hs-voices";
 
     public static final String LANGUAGE_DIR = "Brazilian-Portuguese";
-    public static final String DEFAULT_VOICE = "Letícia";
+    public static final String DEFAULT_VOICE = "Alice";
     public static final String SAMPLE_TEXT =
-            Olá, eu sou a Letícia, a voz principal do HS Voices. " +
+            Olá, eu sou a Alice, a voz principal do HS Voices. " +
             "Que alegria falar com você! Vamos conversar?";
 }

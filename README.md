@@ -2,15 +2,15 @@
 
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal e
-padrão: **Letícia** (Letícia-F123). A **Alice**, voz nova de treinamento
-direto desenvolvida pela equipe, está incluída como voz adicional
+padrão: **Alice**, voz nova de treinamento direto desenvolvida pela
+equipe. A **Letícia** (Letícia-F123) está incluída como voz adicional
 selecionável nas Configurações. Desde a versão 2.9 (2026-12-29) o
 aplicativo traz somente essas duas vozes: as demais foram retiradas e
 as novas vozes serão retreinadas por treinamento direto.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Letícia e Alice embutidas em `app/src/main/assets/`, sem download de pacotes de
+Alice e Letícia embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -21,7 +21,7 @@ vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 - Interface principal com apenas duas opções: botão Configurações e
   botão "Ir às configurações de texto para fala do sistema". Todo o
   resto mora nas Configurações.
-- Serviço de voz do sistema (TalkBack e outros aplicativos usam a voz escolhida, Letícia por padrão).
+- Serviço de voz do sistema (TalkBack e outros aplicativos usam a voz escolhida, Alice por padrão).
 - Configurações: voz padrão (lista preparada para futuras vozes em
   `assets/voices/<id>/`), volume, velocidade e tonalidade independentes
   do leitor de tela, reproduzir amostra de voz, leitura de emojis

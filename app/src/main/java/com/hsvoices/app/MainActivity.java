@@ -34,7 +34,7 @@ public class MainActivity extends Activity {
                         startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
                     }
                     Toast.makeText(this,
-                            "Escolha HS Voices como mecanismo preferido e a Letícia como voz.",
+                            "Escolha HS Voices como mecanismo preferido e a Alice como voz.",
                             Toast.LENGTH_LONG).show();
                 }));
         setContentView(Ui.scroll(this, content));

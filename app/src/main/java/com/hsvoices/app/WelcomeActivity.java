@@ -18,8 +18,8 @@ public class WelcomeActivity extends Activity {
         content.addView(Ui.text(this,
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
                 "de vozes HTS, em português brasileiro. A voz principal é a " +
-                "Letícia, e a Alice, voz nova de treinamento direto " +
-                "desenvolvida pela nossa equipe, também está incluída como " +
+                "Alice, voz nova de treinamento direto desenvolvida pela " +
+                "nossa equipe, e a Letícia também está incluída como " +
                 "voz adicional selecionável nas configurações: leves e " +
                 "rápidas para acompanhar você o dia inteiro, lendo " +
                 "mensagens, livros e tudo o que passar pela tela.\n\n" +
