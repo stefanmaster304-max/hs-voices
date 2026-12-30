@@ -3,15 +3,15 @@
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal e
 padrão: **Alice**, voz nova de treinamento direto desenvolvida pela
-equipe. A **Letícia** (Letícia-F123), a **Sara** e a **Elisa** estão
+equipe. A **Letícia** (Letícia-F123), a **Sara**, a **Elisa** e a **Julie** estão
 incluídas como vozes adicionais selecionáveis nas Configurações.
-Desde a versão 3.1 (2026-12-30) o aplicativo traz somente essas
-quatro vozes: as demais
+Desde a versão 3.2 (2026-12-30) o aplicativo traz somente essas
+cinco vozes: as demais
 foram retiradas na 2.9 e as novas vozes são de treinamento direto.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Alice, Letícia, Sara e Elisa embutidas em `app/src/main/assets/`, sem download de pacotes de
+Alice, Letícia, Sara, Elisa e Julie embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -108,7 +108,15 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   respiração das pausas removida (não respira, só fala), incluída
   na versão 3.1 (2026-12-30). Créditos em
   `app/src/main/assets/voices/elisa/CREDITOS-LICENCA.md`.
-- Vozes retiradas na 2.9 (Beatriz, Rafael, Fábio, John, Julie e Ana):
+- Voz Julie: voz de uma amiga da equipe, que autorizou o uso,
+  modelo HTS de **treinamento direto** a partir de mistura do áudio
+  original autorizado dela (principal) com trechos do clone gerado
+  pela equipe (34,4 minutos efetivos alinhados), sem base
+  Letícia-F123, sem respiração nas pausas e com proteção contra
+  cortes no começo das palavras, incluída na versão 3.2
+  (2026-12-30). Créditos em
+  `app/src/main/assets/voices/julie/CREDITOS-LICENCA.md`.
+- Vozes retiradas na 2.9 (Beatriz, Rafael, Fábio, John e Ana):
   não fazem parte desta versão; os créditos históricos delas ficam no
   histórico do repositório.
 - Boost (headers em `external/libs/boost/include`): Boost Software
