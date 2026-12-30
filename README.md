@@ -3,14 +3,14 @@
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal e
 padrão: **Alice**, voz nova de treinamento direto desenvolvida pela
-equipe. A **Letícia** (Letícia-F123) está incluída como voz adicional
-selecionável nas Configurações. Desde a versão 2.9 (2026-12-29) o
-aplicativo traz somente essas duas vozes: as demais foram retiradas e
-as novas vozes serão retreinadas por treinamento direto.
+equipe. A **Letícia** (Letícia-F123) e a **Sara** estão incluídas como
+vozes adicionais selecionáveis nas Configurações. Desde a versão 3.0
+(2026-12-30) o aplicativo traz somente essas três vozes: as demais
+foram retiradas na 2.9 e as novas vozes são de treinamento direto.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Alice e Letícia embutidas em `app/src/main/assets/`, sem download de pacotes de
+Alice, Letícia e Sara embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -94,10 +94,15 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   português brasileiro gerado pela equipe (55,2 minutos alinhados),
   sem base Letícia-F123 e sem adaptação sobre outra voz. Créditos em
   `app/src/main/assets/voices/alice/CREDITOS-LICENCA.md`.
-- Vozes retiradas na 2.9 (Beatriz, Rafael, Fábio, John, Julie, Ana e
-  Sara): não fazem parte desta versão. Ana e Sara serão retreinadas por
-  treinamento direto; os créditos históricos delas ficam no histórico
-  do repositório.
+- Voz Sara: nova voz desenvolvida pela equipe HS Voices, modelo
+  HTS de **treinamento direto** a partir de corpus sintético em
+  português brasileiro gerado pela equipe (51,5 minutos alinhados),
+  sem base Letícia-F123 e sem adaptação sobre outra voz, incluída na
+  versão 3.0 (2026-12-30). Créditos em
+  `app/src/main/assets/voices/sara/CREDITOS-LICENCA.md`.
+- Vozes retiradas na 2.9 (Beatriz, Rafael, Fábio, John, Julie e Ana):
+  não fazem parte desta versão; os créditos históricos delas ficam no
+  histórico do repositório.
 - Boost (headers em `external/libs/boost/include`): Boost Software
   License 1.0.
 

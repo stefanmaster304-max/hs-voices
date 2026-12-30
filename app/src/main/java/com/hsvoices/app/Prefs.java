@@ -30,11 +30,12 @@ public final class Prefs {
 
     public static String voice(Context ctx) {
         String v = get(ctx).getString("voice", HsConfig.DEFAULT_VOICE);
-        // 2.9 (2026-12-29): only Alice (default) and Leticia ship.
+        // 3.0 (2026-12-30): only Alice (default), Leticia and Sara ship.
         // A saved choice of any removed voice falls back to Alice;
-        // a manual Alice/Leticia choice is preserved.
+        // a manual Alice/Leticia/Sara choice is preserved.
         if (!"Letícia".equalsIgnoreCase(v) && !"Leticia".equalsIgnoreCase(v)
-                && !"Alice".equalsIgnoreCase(v)) {
+                && !"Alice".equalsIgnoreCase(v)
+                && !"Sara".equalsIgnoreCase(v)) {
             v = HsConfig.DEFAULT_VOICE;
             setVoice(ctx, v);
         }
