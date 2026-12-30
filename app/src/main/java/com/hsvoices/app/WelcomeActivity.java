@@ -19,7 +19,8 @@ public class WelcomeActivity extends Activity {
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
                 "de vozes HTS, em português brasileiro. A voz principal é a " +
                 "Alice, voz nova de treinamento direto desenvolvida pela " +
-                "nossa equipe, e a Letícia e a Sara também estão incluídas " +
+                "nossa equipe, e a Letícia, a Sara e a Elisa também estão " +
+                "incluídas " +
                 "como vozes adicionais selecionáveis nas configurações: leves e " +
                 "rápidas para acompanhar você o dia inteiro, lendo " +
                 "mensagens, livros e tudo o que passar pela tela.\n\n" +
@@ -39,6 +40,10 @@ public class WelcomeActivity extends Activity {
                 "corpus sintético gerado pela equipe, sem base " +
                 "Letícia-F123.\n\n" +
                 "Créditos da voz Sara: voz nova desenvolvida pela " +
+                "equipe HS Voices, de treinamento direto a partir de " +
+                "corpus sintético gerado pela equipe, sem base " +
+                "Letícia-F123.\n\n" +
+                "Créditos da voz Elisa: voz nova desenvolvida pela " +
                 "equipe HS Voices, de treinamento direto a partir de " +
                 "corpus sintético gerado pela equipe, sem base " +
                 "Letícia-F123.", 18));
