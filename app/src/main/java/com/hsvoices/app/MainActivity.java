@@ -39,6 +39,7 @@ public class MainActivity extends Activity {
                 }));
         setContentView(Ui.scroll(this, content));
         UpdateManager.maybeRequestNotificationPermission(this);
+        UpdateManager.scheduleBackgroundChecks(this);
         UpdateManager.checkOnOpen(this);
         handleUpdateIntent(getIntent());
     }

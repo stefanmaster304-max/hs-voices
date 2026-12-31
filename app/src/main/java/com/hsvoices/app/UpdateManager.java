@@ -2,6 +2,9 @@ package com.hsvoices.app;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.job.JobInfo;
+import android.app.job.JobScheduler;
+import android.content.ComponentName;
 import android.app.AlertDialog;
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -141,7 +144,52 @@ public final class UpdateManager {
         }, "hs-update-notify").start();
     }
 
-    private static boolean postUpdateNotification(Activity activity, String latest) {
+    private static final int BACKGROUND_JOB_ID = 1002;
+
+    /**
+     * Periodic background check (Jardel, 2026-12-31): the app must detect
+     * updates by itself, not only when opened. JobScheduler persisted job,
+     * every 12 hours, network required, battery not low: no wake-lock
+     * polling, survives reboot, one notification per version.
+     */
+    public static void scheduleBackgroundChecks(Context context) {
+        JobScheduler scheduler = (JobScheduler)
+                context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+        if (scheduler == null) return;
+        JobInfo job = new JobInfo.Builder(BACKGROUND_JOB_ID,
+                new ComponentName(context, UpdateCheckJobService.class))
+                .setPeriodic(CHECK_INTERVAL_MS)
+                .setPersisted(true)
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setRequiresBatteryNotLow(true)
+                .build();
+        scheduler.schedule(job);
+    }
+
+    /** Runs on the job's background thread; silent, notifies once per version. */
+    public static void checkInBackground(Context context) {
+        if (HsConfig.GITHUB_REPO.isEmpty()) return;
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        long now = System.currentTimeMillis();
+        if (now - prefs.getLong("last_check", 0) < CHECK_INTERVAL_MS / 2) return;
+        prefs.edit().putLong("last_check", now).apply();
+        try {
+            JSONObject release = fetchNewestRelease();
+            if (release == null) return;
+            String tag = release.optString("tag_name", "");
+            String latest = tag.startsWith("v") ? tag.substring(1) : tag;
+            if (findApkUrl(release) == null) return;
+            if (!isNewer(latest, currentVersion(context))) return;
+            if (latest.equals(prefs.getString("notified_version", ""))) return;
+            if (postUpdateNotification(context, latest)) {
+                prefs.edit().putString("notified_version", latest).apply();
+            }
+        } catch (Exception ignored) {
+            // Silent: next periodic run retries; manual check reports errors.
+        }
+    }
+
+    private static boolean postUpdateNotification(Context activity, String latest) {
         if (Build.VERSION.SDK_INT >= 33 && activity.checkSelfPermission(
                 Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             return false;
@@ -258,7 +306,7 @@ public final class UpdateManager {
         return null;
     }
 
-    private static String currentVersion(Activity activity) {
+    private static String currentVersion(Context activity) {
         try {
             PackageInfo info = activity.getPackageManager()
                     .getPackageInfo(activity.getPackageName(), 0);

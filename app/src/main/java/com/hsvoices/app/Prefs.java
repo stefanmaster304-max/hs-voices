@@ -30,16 +30,17 @@ public final class Prefs {
 
     public static String voice(Context ctx) {
         String v = get(ctx).getString("voice", HsConfig.DEFAULT_VOICE);
-        // 3.4 (2026-12-31): only Alice (default), Leticia, Sara, Elisa, Julie, Anne and Luna ship.
+        // 3.5 (2026-12-31): only Alice (default), Leticia, Sara, Elisa, Julie, Anne, Luna and Helena ship.
         // A saved choice of any removed voice falls back to Alice;
-        // a manual Alice/Leticia/Sara/Elisa/Julie/Anne/Luna choice is preserved.
+        // a manual Alice/Leticia/Sara/Elisa/Julie/Anne/Luna/Helena choice is preserved.
         if (!"Letícia".equalsIgnoreCase(v) && !"Leticia".equalsIgnoreCase(v)
                 && !"Alice".equalsIgnoreCase(v)
                 && !"Sara".equalsIgnoreCase(v)
                 && !"Elisa".equalsIgnoreCase(v)
                 && !"Julie".equalsIgnoreCase(v)
                 && !"Anne".equalsIgnoreCase(v)
-                && !"Luna".equalsIgnoreCase(v)) {
+                && !"Luna".equalsIgnoreCase(v)
+                && !"Helena".equalsIgnoreCase(v)) {
             v = HsConfig.DEFAULT_VOICE;
             setVoice(ctx, v);
         }
@@ -96,6 +97,7 @@ public final class Prefs {
     }
 
     public static double pauseFactor(Context ctx) {
-        return shortPauses(ctx) ? 0.40 : 1.0;
+        // 3.5: pauses a further ~12% shorter than 0.40 (Jardel, 2026-12-31).
+        return shortPauses(ctx) ? 0.35 : 1.0;
     }
 }
