@@ -26,7 +26,7 @@ public final class Speaker {
     /** Drop the warm engine (e.g. after dictionary import/delete). */
     public static synchronized void invalidate() {
         if (cachedEngine != null) {
-            cachedEngine.shutdown();
+            try { cachedEngine.shutdown(); } catch (Throwable ignored) {}
             cachedEngine = null;
         }
     }
@@ -110,7 +110,7 @@ public final class Speaker {
                 // Let the tail of the audio finish playing.
                 Thread.sleep(400);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             Log.e(TAG, "Synthesis failed", e);
         } finally {
             speaking = false;

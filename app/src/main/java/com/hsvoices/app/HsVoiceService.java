@@ -84,7 +84,7 @@ public class HsVoiceService extends TextToSpeechService {
                         @Override public boolean playSpeech(short[] samples) { return true; }
                         @Override public boolean rangeStart(int start, int end) { return true; }
                     });
-                } catch (Exception e) {
+                } catch (Throwable e) {
                     Log.w(TAG, "Pre-warm synthesis failed", e);
                 }
             }
@@ -96,7 +96,9 @@ public class HsVoiceService extends TextToSpeechService {
     @Override
     public void onDestroy() {
         speaking = false;
-        if (reinitReceiver != null) unregisterReceiver(reinitReceiver);
+        if (reinitReceiver != null) {
+            try { unregisterReceiver(reinitReceiver); } catch (Throwable ignored) {}
+        }
         shutdownEngine();
         super.onDestroy();
     }
@@ -107,7 +109,9 @@ public class HsVoiceService extends TextToSpeechService {
                 EmbeddedData.ensureExtracted(this);
                 engine = new TTSEngine("", EmbeddedData.configDir(this).getAbsolutePath(),
                         EmbeddedData.resourcePaths(this), "", HsLogger.INSTANCE);
-            } catch (Exception e) {
+            } catch (Throwable e) {
+                // Includes UnsatisfiedLinkError: a native-load failure
+                // must degrade to no-engine, not a crash loop.
                 Log.e(TAG, "Engine init failed", e);
             }
         }
@@ -248,7 +252,7 @@ public class HsVoiceService extends TextToSpeechService {
                 }
             });
             callback.done();
-        } catch (Exception e) {
+        } catch (Throwable e) {
             Log.e(TAG, "Synthesis failed", e);
             callback.error();
         } finally {

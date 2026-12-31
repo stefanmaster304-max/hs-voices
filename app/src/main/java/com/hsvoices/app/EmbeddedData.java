@@ -26,7 +26,7 @@ import java.util.List;
  */
 public final class EmbeddedData {
     private static final String TAG = "HSVoicesData";
-    private static final String MARKER = ".extracted-v35";
+    private static final String MARKER = ".extracted-v36";
     private static volatile boolean extracted = false;
     private static volatile List<VoiceEntry> voicesCache;
     private static volatile List<String> resourcePathsCache;
@@ -109,7 +109,7 @@ public final class EmbeddedData {
                 }
             }
             extracted = true;
-        } catch (IOException e) {
+        } catch (Exception e) {
             Log.e(TAG, "Failed to extract embedded data", e);
         }
     }

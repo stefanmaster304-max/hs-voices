@@ -33,4 +33,7 @@ LOCAL_MODULE := RHVoice_jni
 LOCAL_SRC_FILES := native.cpp
 LOCAL_WHOLE_STATIC_LIBRARIES := RHVoice_core hts_engine
 LOCAL_CFLAGS := $(MY_COMMON_DEFINES)
+# 16 KB page-size devices (newer Android 14/15 hardware): align LOAD
+# segments so libRHVoice_jni.so loads there too.
+LOCAL_LDFLAGS := -Wl,-z,max-page-size=16384
 include $(BUILD_SHARED_LIBRARY)

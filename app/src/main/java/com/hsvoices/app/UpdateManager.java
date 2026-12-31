@@ -138,7 +138,7 @@ public final class UpdateManager {
                         prefs.edit().putString("notified_version", latest).apply();
                     }
                 });
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
                 // Silent: the manual check in Settings reports errors.
             }
         }, "hs-update-notify").start();
@@ -153,6 +153,7 @@ public final class UpdateManager {
      * polling, survives reboot, one notification per version.
      */
     public static void scheduleBackgroundChecks(Context context) {
+      try {
         JobScheduler scheduler = (JobScheduler)
                 context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         if (scheduler == null) return;
@@ -164,6 +165,9 @@ public final class UpdateManager {
                 .setRequiresBatteryNotLow(true)
                 .build();
         scheduler.schedule(job);
+      } catch (Throwable ignored) {
+        // Background check is optional; never crash the app for it.
+      }
     }
 
     /** Runs on the job's background thread; silent, notifies once per version. */
@@ -184,12 +188,13 @@ public final class UpdateManager {
             if (postUpdateNotification(context, latest)) {
                 prefs.edit().putString("notified_version", latest).apply();
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
             // Silent: next periodic run retries; manual check reports errors.
         }
     }
 
     private static boolean postUpdateNotification(Context activity, String latest) {
+      try {
         if (Build.VERSION.SDK_INT >= 33 && activity.checkSelfPermission(
                 Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             return false;
@@ -223,10 +228,14 @@ public final class UpdateManager {
                 .build();
         nm.notify(NOTIFICATION_ID, notification);
         return true;
+      } catch (Throwable t) {
+        return false;
+      }
     }
 
     /** Asks for the notification permission once, with an accessible explanation. */
     public static void maybeRequestNotificationPermission(Activity activity) {
+      try {
         if (Build.VERSION.SDK_INT < 33) return;
         if (activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                 == PackageManager.PERMISSION_GRANTED) return;
@@ -241,6 +250,9 @@ public final class UpdateManager {
                         new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2001))
                 .setNegativeButton("Agora não", null)
                 .show();
+      } catch (Throwable ignored) {
+        // Permission prompt is optional; never crash the app for it.
+      }
     }
 
     private static final class HttpStatusException extends Exception {

@@ -38,9 +38,14 @@ public class MainActivity extends Activity {
                             Toast.LENGTH_LONG).show();
                 }));
         setContentView(Ui.scroll(this, content));
-        UpdateManager.maybeRequestNotificationPermission(this);
-        UpdateManager.scheduleBackgroundChecks(this);
-        UpdateManager.checkOnOpen(this);
+        // Update machinery must NEVER crash the app on open (Moto G /
+        // Android 14 crash report, 2026-12-31): each call is isolated.
+        try { UpdateManager.maybeRequestNotificationPermission(this); }
+        catch (Throwable ignored) {}
+        try { UpdateManager.scheduleBackgroundChecks(this); }
+        catch (Throwable ignored) {}
+        try { UpdateManager.checkOnOpen(this); }
+        catch (Throwable ignored) {}
         handleUpdateIntent(getIntent());
     }
 
@@ -54,7 +59,7 @@ public class MainActivity extends Activity {
     private void handleUpdateIntent(Intent intent) {
         if (intent != null && intent.getBooleanExtra("hs_open_update", false)) {
             intent.removeExtra("hs_open_update");
-            UpdateManager.check(this);
+            try { UpdateManager.check(this); } catch (Throwable ignored) {}
         }
     }
 }
