@@ -7,6 +7,9 @@ public final class HsConfig {
     // Telegram do desenvolvedor, sem o @.
     public static final String TELEGRAM_USERNAME = "Jardel_gamer";
 
+    // WhatsApp do desenvolvedor, com código do país, só dígitos.
+    public static final String WHATSAPP_NUMBER = "5577921701832";
+
     // Site Projetos HS.
     public static final String SITE_URL =
             "https://stefanmaster304-max.github.io/projetos-hs/";

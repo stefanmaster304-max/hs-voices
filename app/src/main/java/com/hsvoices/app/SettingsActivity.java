@@ -74,10 +74,50 @@ public class SettingsActivity extends Activity {
                 v -> startActivity(new Intent(Intent.ACTION_VIEW,
                         Uri.parse(HsConfig.SITE_URL)))));
         content.addView(Ui.button(this, "Falar com o desenvolvedor",
-                v -> startActivity(new Intent(Intent.ACTION_VIEW,
-                        Uri.parse("https://t.me/" + HsConfig.TELEGRAM_USERNAME)))));
+                v -> chooseContact()));
 
         setContentView(Ui.scroll(this, content));
+    }
+
+    // Jardel, 2026-12-31: "Falar com o desenvolvedor" opens a choice
+    // screen with large accessible WhatsApp and Telegram options,
+    // each a direct link to his contact.
+    private void chooseContact() {
+        LinearLayout options = Ui.column(this);
+        int pad = Ui.dp(this, 20);
+        options.setPadding(pad, pad, pad, pad);
+        AlertDialog[] dialog = new AlertDialog[1];
+        Button whatsapp = Ui.button(this, "WhatsApp", v -> {
+            dialog[0].dismiss();
+            openLink("https://wa.me/" + HsConfig.WHATSAPP_NUMBER);
+        });
+        whatsapp.setMinHeight(Ui.dp(this, 56));
+        whatsapp.setTextSize(18);
+        whatsapp.setContentDescription(
+                "Falar com o desenvolvedor pelo WhatsApp");
+        options.addView(whatsapp);
+        Button telegram = Ui.button(this, "Telegram", v -> {
+            dialog[0].dismiss();
+            openLink("https://t.me/" + HsConfig.TELEGRAM_USERNAME);
+        });
+        telegram.setMinHeight(Ui.dp(this, 56));
+        telegram.setTextSize(18);
+        telegram.setContentDescription(
+                "Falar com o desenvolvedor pelo Telegram");
+        options.addView(telegram);
+        dialog[0] = new AlertDialog.Builder(this)
+                .setTitle("Escolha por onde deseja mandar mensagem")
+                .setView(options)
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void openLink(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Throwable t) {
+            // No browser/app to handle the link: never crash.
+        }
     }
 
     private String voiceLabel() {
