@@ -19,7 +19,7 @@ public class WelcomeActivity extends Activity {
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
                 "de vozes HTS, em português brasileiro. A voz principal é a " +
                 "Alice, voz nova de treinamento direto desenvolvida pela " +
-                "nossa equipe, e a Letícia, a Sara, a Elisa, a Julie, a Anne, a Luna e a Helena também estão " +
+                "nossa equipe, e a Letícia, a Sara, a Elisa, a Julie, a Anne, a Luna, a Helena e a Clara também estão " +
                 "incluídas " +
                 "como vozes adicionais selecionáveis nas configurações: leves e " +
                 "rápidas para acompanhar você o dia inteiro, lendo " +
@@ -60,6 +60,10 @@ public class WelcomeActivity extends Activity {
                 "LuaNovaDataset, de oProfM, sob a licença MIT, sem base " +
                 "Letícia-F123.\n\n" +
                 "Créditos da voz Helena: voz nova desenvolvida pela " +
+                "equipe HS Voices, de treinamento direto a partir de " +
+                "corpus sintético gerado pela equipe, sem base " +
+                "Letícia-F123.\n\n" +
+                "Créditos da voz Clara: voz nova desenvolvida pela " +
                 "equipe HS Voices, de treinamento direto a partir de " +
                 "corpus sintético gerado pela equipe, sem base " +
                 "Letícia-F123.", 18));

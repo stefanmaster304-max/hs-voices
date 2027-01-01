@@ -3,15 +3,15 @@
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal e
 padrão: **Alice**, voz nova de treinamento direto desenvolvida pela
-equipe. A **Letícia** (Letícia-F123), a **Sara**, a **Elisa**, a **Julie**, a **Anne**, a **Luna** e a **Helena** estão
+equipe. A **Letícia** (Letícia-F123), a **Sara**, a **Elisa**, a **Julie**, a **Anne**, a **Luna**, a **Helena** e a **Clara** estão
 incluídas como vozes adicionais selecionáveis nas Configurações.
-Desde a versão 3.5 (2026-12-31) o aplicativo traz somente essas
-oito vozes: as demais
+Desde a versão 3.8 (2027-01-01) o aplicativo traz somente essas
+nove vozes: as demais
 foram retiradas na 2.9 e as novas vozes são de treinamento direto.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Alice, Letícia, Sara, Elisa, Julie, Anne, Luna e Helena embutidas em `app/src/main/assets/`, sem download de pacotes de
+Alice, Letícia, Sara, Elisa, Julie, Anne, Luna, Helena e Clara embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -136,6 +136,12 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   respiração das pausas removida (não respira, só fala), incluída
   na versão 3.5 (2026-12-31). Créditos em
   `app/src/main/assets/voices/helena/CREDITOS-LICENCA.md`.
+- Voz Clara: voz nova de **treinamento direto** a partir de corpus
+  sintético gerado pela equipe (531 trechos, 56,1 minutos alinhados),
+  sem base Letícia-F123 e sem adaptação sobre outra voz, com a
+  respiração das pausas removida (não respira, só fala), incluída
+  na versão 3.8 (2027-01-01). Créditos em
+  `app/src/main/assets/voices/clara/CREDITOS-LICENCA.md`.
 - Atualizações: verificação automática em segundo plano a cada 12 horas
   (JobScheduler persistido, só com rede, sem acordar o aparelho à toa),
   com notificação uma única vez por versão nova; tocar na notificação
