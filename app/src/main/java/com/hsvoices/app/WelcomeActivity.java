@@ -19,7 +19,7 @@ public class WelcomeActivity extends Activity {
                 "Um aplicativo de síntese de voz desenvolvido com a tecnologia " +
                 "de vozes HTS, em português brasileiro. A voz principal é a " +
                 "Alice, voz nova de treinamento direto desenvolvida pela " +
-                "nossa equipe, e a Letícia, a Sara, a Elisa, a Julie, a Anne, a Luna, a Helena, a Clara e a Marta também estão " +
+                "nossa equipe, e a Letícia, a Sara, a Elisa, a Julie, a Anne, a Luna, a Helena, a Clara, a Marta e o Enzo também estão " +
                 "incluídas " +
                 "como vozes adicionais selecionáveis nas configurações: leves e " +
                 "rápidas para acompanhar você o dia inteiro, lendo " +
@@ -70,6 +70,10 @@ public class WelcomeActivity extends Activity {
                 "Créditos da voz Marta: voz nova desenvolvida pela " +
                 "equipe HS Voices, de treinamento direto a partir de " +
                 "corpus sintético gerado pela equipe, sem base " +
+                "Letícia-F123.\n\n" +
+                "Créditos da voz Enzo: voz masculina nova desenvolvida " +
+                "pela equipe HS Voices, de treinamento direto a partir " +
+                "de corpus sintético gerado pela equipe, sem base " +
                 "Letícia-F123.", 18));
 
         if (!HsConfig.TELEGRAM_USERNAME.isEmpty()) {

@@ -3,15 +3,15 @@
 Aplicativo Android de síntese de voz HTS, desenvolvido por Jardel e Pablo
 (Pablo Henrique Silva), com Ana como cérebro principal. Voz principal e
 padrão: **Alice**, voz nova de treinamento direto desenvolvida pela
-equipe. A **Letícia** (Letícia-F123), a **Sara**, a **Elisa**, a **Julie**, a **Anne**, a **Luna**, a **Helena**, a **Clara** e a **Marta** estão
+equipe. A **Letícia** (Letícia-F123), a **Sara**, a **Elisa**, a **Julie**, a **Anne**, a **Luna**, a **Helena**, a **Clara**, a **Marta** e o **Enzo** estão
 incluídas como vozes adicionais selecionáveis nas Configurações.
-Desde a versão 3.9 (2027-01-01) o aplicativo traz somente essas
-dez vozes: as demais
+Desde a versão 4.0 (2027-01-01) o aplicativo traz somente essas
+onze vozes: as demais
 foram retiradas na 2.9 e as novas vozes são de treinamento direto.
 
 Fork do núcleo Android do [RHVoice](https://github.com/RHVoice/RHVoice)
 (commit 8a819d0), com o motor usado internamente, idioma pt-BR e as vozes
-Alice, Letícia, Sara, Elisa, Julie, Anne, Luna, Helena, Clara e Marta embutidas em `app/src/main/assets/`, sem download de pacotes de
+Alice, Letícia, Sara, Elisa, Julie, Anne, Luna, Helena, Clara, Marta e Enzo embutidas em `app/src/main/assets/`, sem download de pacotes de
 vozes e sem outras vozes. `applicationId`: `com.hsvoices.app`.
 
 ## O que o aplicativo faz
@@ -148,6 +148,13 @@ na interface principal, escolhendo HS Voices como mecanismo preferido.
   respiração das pausas removida (não respira, só fala), incluída
   na versão 3.9 (2027-01-01). Créditos em
   `app/src/main/assets/voices/marta/CREDITOS-LICENCA.md`.
+- Voz Enzo: voz masculina nova de **treinamento direto** a partir de
+  corpus sintético gerado pela equipe (531 trechos, 57,4 minutos
+  alinhados), sem base Letícia-F123 e sem adaptação sobre outra voz,
+  com a respiração das pausas removida (não respira, só fala) e
+  conferência de pronúncia no corpus, incluída na versão 4.0
+  (2027-01-01). Créditos em
+  `app/src/main/assets/voices/enzo/CREDITOS-LICENCA.md`.
 - Atualizações: verificação automática em segundo plano a cada 12 horas
   (JobScheduler persistido, só com rede, sem acordar o aparelho à toa),
   com notificação uma única vez por versão nova; tocar na notificação
