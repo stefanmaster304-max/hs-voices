@@ -30,9 +30,9 @@ public final class Prefs {
 
     public static String voice(Context ctx) {
         String v = get(ctx).getString("voice", HsConfig.DEFAULT_VOICE);
-        // 4.0 (2027-01-01): only Alice (default), Leticia, Sara, Elisa, Julie, Anne, Luna, Helena, Clara, Marta and Enzo ship.
+        // 4.1 (2027-01-02): only Alice (default), Leticia, Sara, Elisa, Julie, Anne, Luna, Helena, Clara, Marta, Enzo and Gabriel ship.
         // A saved choice of any removed voice falls back to Alice;
-        // a manual Alice/Leticia/Sara/Elisa/Julie/Anne/Luna/Helena/Clara/Marta/Enzo choice is preserved.
+        // a manual Alice/Leticia/Sara/Elisa/Julie/Anne/Luna/Helena/Clara/Marta/Enzo/Gabriel choice is preserved.
         if (!"Letícia".equalsIgnoreCase(v) && !"Leticia".equalsIgnoreCase(v)
                 && !"Alice".equalsIgnoreCase(v)
                 && !"Sara".equalsIgnoreCase(v)
@@ -43,7 +43,8 @@ public final class Prefs {
                 && !"Helena".equalsIgnoreCase(v)
                 && !"Clara".equalsIgnoreCase(v)
                 && !"Marta".equalsIgnoreCase(v)
-                && !"Enzo".equalsIgnoreCase(v)) {
+                && !"Enzo".equalsIgnoreCase(v)
+                && !"Gabriel".equalsIgnoreCase(v)) {
             v = HsConfig.DEFAULT_VOICE;
             setVoice(ctx, v);
         }
